@@ -32,7 +32,7 @@ import { TRANSLATIONS } from '../i18n/translations';
 import { OrlEquipmentSection } from './OrlEquipmentSection';
 import { Q1CirugiaNavegadaSection } from './Q1CirugiaNavegadaSection';
 import { Q1_NAVEGADA_PDF_URL, Q1_NAVEGADA_PHOTOS } from '../data/q1CirugiaNavegadaData';
-import { ORL_GUIDE_PDF } from '../data/orlEquipmentData';
+import { ORL_GUIDE_PDF, ORL_PANORAMIC_PHOTO } from '../data/orlEquipmentData';
 
 interface OperatingRoomsSpecialtiesHubProps {
   nightMode: boolean;
@@ -381,7 +381,7 @@ export const OperatingRoomsSpecialtiesHub: React.FC<OperatingRoomsSpecialtiesHub
                   }`}
                 >
                   <Stethoscope className="w-3.5 h-3.5" />
-                  <span>{showOrlEquipment ? (language === 'es' ? '← Volver a Q2 General' : '← Itzuli Q2 Orokorrera') : (language === 'es' ? 'Guía y Aparataje ORL (9 Equipos)' : 'ORL Gida eta Tresneria (9 Ekipo)')}</span>
+                  <span>{showOrlEquipment ? (language === 'es' ? '← Volver a Q2 General' : '← Itzuli Q2 Orokorrera') : (language === 'es' ? 'Guía y Aparataje ORL (11 Equipos)' : 'ORL Gida eta Tresneria (11 Ekipo)')}</span>
                 </button>
               )}
               {activeHub.id === 'Q5-Q6' && (
@@ -566,14 +566,14 @@ export const OperatingRoomsSpecialtiesHub: React.FC<OperatingRoomsSpecialtiesHub
                     {/* Left: Panoramic Photo of Q2 */}
                     <div 
                       onClick={() => setSelectedPhotoModal({
-                        src: `${import.meta.env.BASE_URL}assets/aistudio/ee926c55b711c8b2b1fd7f640aff27bd7789544b76f87c5f9b257fedd74a2574_4267f004.png`,
+                        src: `${import.meta.env.BASE_URL}${ORL_PANORAMIC_PHOTO}`,
                         title: language === 'es' ? 'Presentación de Quirófano 2 (ORL) · Hospital Universitario de Navarra' : '2. Ebakigelaren Aurkezpena (ORL) · Nafarroako Unibertsitate Ospitalea',
-                        subtitle: language === 'es' ? 'Disposición espacial de la mesa Trumpf, microscopio ZEISS, torre STORZ, consolas Medtronic IPC, Neurosign V4, silla motorizada y láser DEKA.' : 'Trumpf mahaiaren, ZEISS mikroskopioaren, KARL STORZ dorrearen eta gainerako aparatuen kokapen espaziala.'
+                        subtitle: language === 'es' ? 'Identificación visual orientativa del Quirófano 2 de ORL: Carro de Suturas, Exoscopio, Microscopio Zeiss, Torre ORL, Consola Medtronic, Silla ORL y Láser Diodo DEKA.' : '2. Ebakigelaren identifikazio bisuala: Sutura-orga, Exoskopioa, Zeiss mikroskopioa, ORL dorrea, Medtronic kontsola eta DEKA laserra.'
                       })}
                       className="lg:w-7/12 relative aspect-[16/10] sm:aspect-[16/9] rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 dark:border-slate-800 group cursor-pointer shadow-md shrink-0"
                     >
                       <img 
-                        src={`${import.meta.env.BASE_URL}assets/aistudio/ee926c55b711c8b2b1fd7f640aff27bd7789544b76f87c5f9b257fedd74a2574_4267f004.png`}
+                        src={`${import.meta.env.BASE_URL}${ORL_PANORAMIC_PHOTO}`}
                         alt="Presentación Quirófano 2 ORL HUN"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
@@ -604,8 +604,8 @@ export const OperatingRoomsSpecialtiesHub: React.FC<OperatingRoomsSpecialtiesHub
 
                         <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                           {language === 'es'
-                            ? 'Guía reorganizada (5 nov 2026): los 9 equipos de ORL (incl. Peso metálico en torre STORZ y Exoscopio pendiente), distinción Láser DEKA vs Láser BLUE, circuito del celador de dentro, criterio Drª Uzcanga («Cuernos» y silla), posiciones (Roser/Proetz, Sniffing, TOUSS, BAHA/PONTO), traslado a Maternal (M4) y tabla resumen.'
-                            : 'Gida berrantolatua: ORLeko 9 ekipoak, DEKA vs BLUE laserra, zeladorearen zirkuitua, Uzcanga irizpidea, posizioak eta Maternalera (M4) garraioa.'}
+                            ? 'Guía reorganizada (5 nov 2026): los 11 equipos de ORL (incl. Carro de Suturas Q2, Láser de Diodo + pedal, Exoscopio con pantallas y Mesa soporte / Peso con almohadillado), distinción Láser DEKA vs Láser BLUE, circuito del celador de dentro, criterio Drª Uzcanga («Cuernos» y silla en Almacén 3), Microcirugía laríngea y Cirugía abierta de laringe (rodillo bajo omóplatos), traslado a Maternal (M4) y tabla resumen.'
+                            : 'Gida berrantolatua: ORLeko 11 ekipoak, sutura-orga, diodo laserra, DEKA vs BLUE laserra, zeladorearen zirkuitua, posizioak eta Maternalera (M4) garraioa.'}
                         </p>
                       </div>
 
@@ -616,7 +616,7 @@ export const OperatingRoomsSpecialtiesHub: React.FC<OperatingRoomsSpecialtiesHub
                             className="flex-1 py-3 px-4 rounded-xl text-xs font-extrabold bg-sky-600 hover:bg-sky-700 text-white transition-all shadow-sm flex items-center justify-center gap-2 group"
                           >
                             <Stethoscope className="w-4 h-4" />
-                            <span>{language === 'es' ? 'Abrir Guía y Aparataje Q2 (9 Equipos)' : 'ORLeko 9 Ekipoen Gida Ireki'}</span>
+                            <span>{language === 'es' ? 'Abrir Guía y Aparataje Q2 (11 Equipos)' : 'ORLeko 11 Ekipoen Gida Ireki'}</span>
                             <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                           </button>
                           <a
@@ -630,7 +630,7 @@ export const OperatingRoomsSpecialtiesHub: React.FC<OperatingRoomsSpecialtiesHub
                           </a>
                         </div>
                         <p className="text-[11px] text-center text-slate-500">
-                          {language === 'es' ? 'Incluye 9 equipos, posiciones ORL, montaje «Cuernos», traslado M4 y tabla resumen' : '9 ekipo, posizioak, «Cuernos» muntaia, M4 garraioa eta laburpen taula barne'}
+                          {language === 'es' ? 'Incluye 11 equipos, posiciones ORL, montaje «Cuernos», traslado M4 y tabla resumen' : '11 ekipo, posizioak, «Cuernos» muntaia, M4 garraioa eta laburpen taula barne'}
                         </p>
                       </div>
                     </div>

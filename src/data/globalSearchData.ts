@@ -160,33 +160,63 @@ export const GLOBAL_SEARCH_INDEX: GlobalSearchResult[] = [
   },
   {
     id: 'eq-peso-metalico-orl',
-    title: 'Peso Metálico / Pieza Metálica de Apoyo (Torre KARL STORZ · ORL)',
-    titleEu: 'Pisu Metalikoa / Laguntza-Pieza Metalikoa (KARL STORZ Dorrea · ORL)',
+    title: 'Mesa Soporte o Peso para Laringoscopio Rígido y FK (Abrebocas) + Llave',
+    titleEu: 'Laringoskopio Zurrun eta FK-rako Euskarri Mahaia / Pisua + Giltza',
     category: 'aparataje',
     categoryLabel: 'Aparataje & Equipos',
     categoryLabelEu: 'Tresneria & Ekipoak',
     operatingRoom: 'Quirófano 2 (ORL)',
-    description: 'Pieza metálica en zona superior de la torre KARL STORZ: hace de contrapeso al desplegar el brazo articulado que sujeta el abrebocas. Se coloca encima de una mesa metálica sobre el pecho del paciente (NUNCA directamente sobre el paciente).',
-    descriptionEu: 'KARL STORZ dorrearen goialdean dagoen pisu metalikoa: aho-irekigailuaren besoa zabaltzean kontrapisua egiten du. Pazientearen bularraren gaineko mahai metalikoan jartzen da.',
+    description: 'Pieza metálica en zona superior de la torre KARL STORZ: hace de contrapeso al desplegar el brazo articulado del abrebocas. Se coloca encima de una mesa metálica situada encima del pecho del paciente con un almohadillado (no directamente sobre el paciente).',
+    descriptionEu: 'KARL STORZ dorrearen goialdean dagoen pisu metalikoa: pazientearen bularraren gaineko mahai metalikoan jartzen da bigungarri batekin.',
     badge: 'Equipo 5 ORL',
     badgeColor: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300',
     targetTab: 'orl_aparataje',
-    keywords: ['peso metalico', 'pieza metalica', 'contrapeso', 'abrebocas', 'torre storz', 'bandeja superior', 'maternal', 'm4', 'orl']
+    keywords: ['peso metalico', 'pieza metalica', 'contrapeso', 'abrebocas', 'laringoscopio rigido', 'fk', 'llave', 'almohadillado', 'torre storz', 'orl']
   },
   {
     id: 'eq-exoscopio-orbeye',
-    title: 'Exoscopio ORBEYE (Incorporación Pendiente · 2 Pantallas)',
-    titleEu: 'ORBEYE Exoskopioa (Txertatzeke · 2 Pantaila)',
+    title: 'Exoscopio con Pantallas (2 Unidades Móviles)',
+    titleEu: 'Pantailetako Exoskopioa (2 Unitate Mugikor)',
     category: 'aparataje',
     categoryLabel: 'Aparataje & Equipos',
     categoryLabelEu: 'Tresneria & Ekipoak',
     operatingRoom: 'Quirófano 2 (ORL)',
-    description: 'Equipo de grandes dimensiones con dos pantallas de próxima incorporación en el HUN. Una vez recibido se acordará su ubicación y protocolo logístico.',
-    descriptionEu: 'Bi pantailako tamaina handiko ekipoa, NUOn jasotzeko zain.',
-    badge: 'Equipo 9 ORL (Pendiente)',
+    description: 'Equipo de grandes dimensiones con dos pantallas (cuerpo óptico principal con brazo articulado + carro móvil con pantalla SONY). Traslado a Maternal M4 a criterio del cirujano.',
+    descriptionEu: 'Bi pantailako tamaina handiko ekipoa (beso optikoa + SONY pantailako orga). M4ra zirujauaren irizpidearen arabera.',
+    badge: 'Equipo 9 ORL',
     badgeColor: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300',
     targetTab: 'orl_aparataje',
-    keywords: ['exoscopio', 'orbeye', 'dos pantallas', 'pendiente', 'orl', 'q2']
+    keywords: ['exoscopio', 'orbeye', 'dos pantallas', 'sony', 'pendiente', 'orl', 'q2', 'm4']
+  },
+  {
+    id: 'eq-carro-suturas-q2',
+    title: 'Carro de Suturas del Q2 (ORL)',
+    titleEu: 'Q2ko Suturen Orga (ORL)',
+    category: 'aparataje',
+    categoryLabel: 'Aparataje & Equipos',
+    categoryLabelEu: 'Tresneria & Ekipoak',
+    operatingRoom: 'Quirófano 2 (ORL)',
+    description: 'Carro metálico con suturas específicas de ORL situado dentro del Q2. Trasladar al Quirófano Maternal (M4) cuando esté previsto en la programación quirúrgica.',
+    descriptionEu: 'Q2 barruan kokatutako ORLko sutura espezifikoen orga. Programazioan aurreikusita dagoenean M4ra eraman.',
+    badge: 'Equipo 10 ORL',
+    badgeColor: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300',
+    targetTab: 'orl_aparataje',
+    keywords: ['carro de suturas', 'suturas', 'q2 central orl', 'm4', 'maternal', 'orl', 'q2']
+  },
+  {
+    id: 'eq-laser-diodo-deka',
+    title: 'Láser Quirúrgico de Diodo + Pedal (DEKA)',
+    titleEu: 'Diodo Laser Kirurgikoa + Pedala (DEKA)',
+    category: 'aparataje',
+    categoryLabel: 'Aparataje & Equipos',
+    categoryLabelEu: 'Tresneria & Ekipoak',
+    operatingRoom: 'Quirófano 2 (ORL)',
+    description: 'Láser de diodo para cortar con precisión, coagular pequeños vasos y limitar daño térmico. Trasladar a Maternal (M4) para intervenciones de estapedectomía.',
+    descriptionEu: 'Zehaztasunez ebakitzeko eta koagulatzeko diodo laserra. Estapedektomietan M4ra eraman.',
+    badge: 'Equipo 11 ORL · M4',
+    badgeColor: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300',
+    targetTab: 'orl_aparataje',
+    keywords: ['laser de diodo', 'laser diodo', 'diodo', 'pedal', 'estapedectomia', 'deka', 'm4', 'maternal', 'orl']
   },
   {
     id: 'eq-base-mesa-quirurgica',
@@ -220,18 +250,18 @@ export const GLOBAL_SEARCH_INDEX: GlobalSearchResult[] = [
   },
   {
     id: 'eq-sillon-clinico',
-    title: 'Sillón Clínico Regulable Motorizado para Cirujano',
-    titleEu: 'Zirujauaren Aulki Kliniko Motorduna',
+    title: 'Sillón Clínico Regulable (Q2) y Silla de Trabajo con Pedales (Almacén 3)',
+    titleEu: 'Besaulki Kliniko Erregulagarria (Q2) eta Pedaldun Aulkia (3. Biltegia)',
     category: 'aparataje',
     categoryLabel: 'Aparataje & Equipos',
     categoryLabelEu: 'Tresneria & Ekipoak',
-    operatingRoom: 'Quirófano 2 (ORL)',
-    description: 'REGLA OBLIGATORIA: Desenchufar de la corriente antes de moverlo para su uso con el cirujano. Al terminar, enchufar SIEMPRE en su punto de estacionamiento para recargar baterías.',
-    descriptionEu: 'ARAUA: Korrontetik deskonektatu mugitu aurretik. Eguna amaitzean berriro entxufatu bateriak kargatzeko.',
-    badge: 'Equipo 4 ORL',
+    operatingRoom: 'Quirófano 2 (ORL) / Almacén 3',
+    description: 'Sillón clínico regulable dentro del Q2 y silla de trabajo enchufable (Almacén 3): DESENCHUFAR al sacarla para usarla y VOLVER A ENCHUFAR al devolverla al almacén. Traslado a M4 a criterio del cirujano.',
+    descriptionEu: 'Q2 barruko besaulki klinikoa eta 3. biltegiko aulki entxufagarria: DESENTXUFATU erabiltzean eta BERRIRO ENTXUFATU biltegira itzultzean.',
+    badge: 'Equipos 4 y 7 ORL',
     badgeColor: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300',
     targetTab: 'orl_aparataje',
-    keywords: ['sillon', 'sillon clinico', 'silla', 'silla motorizada', 'bateria', 'recarga']
+    keywords: ['sillon', 'sillon clinico', 'silla', 'silla trabajo', 'pedales', 'enchufable', 'almacen 3', 'recarga', 'm4']
   },
   {
     id: 'eq-neurosign-v4',
@@ -269,18 +299,18 @@ export const GLOBAL_SEARCH_INDEX: GlobalSearchResult[] = [
   // =========================================================================
   {
     id: 'proc-roser-amigdalas',
-    title: 'Posición Roser / Proetz, Sniffing (Olfateo), TOUSS y BAHA / PONTO (ORL)',
-    titleEu: 'Roser / Proetz, Sniffing (Usaimena), TOUSS eta BAHA / PONTO Posizioak (ORL)',
+    title: 'Posiciones ORL: Microcirugía Laríngea, Cirugía Abierta de Laringe, TOUSS, BAHA/PONTO y Sniffing',
+    titleEu: 'ORL Posizioak: Laringeko Mikrokirurgia, Kirurgia Irekia, TOUSS, BAHA/PONTO eta Sniffing',
     category: 'posiciones',
     categoryLabel: 'Posiciones Quirúrgicas',
     categoryLabelEu: 'Posizio Kirurgikoak',
     operatingRoom: 'Quirófano 2 (ORL)',
-    description: 'Posiciones ORL: Amigdalotomía, Microcirugía Laríngea (pile), Timpanoplastia (Antitrendelenburg), Roser / Proetz (sostener occipucio), Sniffing (elevación occipucio), prolongador izquierdo para TOUSS y arco contrario para BAHA / PONTO.',
-    descriptionEu: 'ORL posizioak: Amigdalotomia, Laringeko Mikrokirurgia, Timpanoplastia, Roser / Proetz, Sniffing, TOUSS eta BAHA / PONTO.',
+    description: 'Microcirugía laríngea (pile y brazos cazados sin braceros); Cirugía abierta de laringe (laringectomía total, quiste tirogloso, adenectomía: sostener occipucio y colocar rodillo bajo omóplatos nunca entre acolchados negros); TOUSS (prolongador izquierdo); BAHA/PONTO y Sniffing.',
+    descriptionEu: 'Laringeko mikrokirurgia eta kirurgia irekia (arrabola eskapulen azpian, besoak barruan bracerorik gabe), TOUSS, BAHA/PONTO eta Sniffing.',
     badge: 'Posiciones ORL Q2',
     badgeColor: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300',
     targetTab: 'orl_aparataje',
-    keywords: ['roser', 'rose', 'proetz', 'sniffing', 'olfateo', 'touss', 'baha', 'ponto', 'amigdalotomia', 'amigdalectomia', 'timpanoplastia', 'pile', 'orl']
+    keywords: ['microcirugia laringea', 'cirugia abierta laringe', 'laringectomia', 'quiste tirogloso', 'adenectomia', 'rodillo', 'omoplatos', 'brazos cazados', 'roser', 'sniffing', 'olfateo', 'touss', 'baha', 'ponto', 'pile', 'orl']
   },
   {
     id: 'proc-apendicitis',
@@ -452,12 +482,12 @@ export const GLOBAL_SEARCH_INDEX: GlobalSearchResult[] = [
     categoryLabel: 'Vídeos & Documentación',
     categoryLabelEu: 'Bideoak & Agiriak',
     operatingRoom: 'Quirófano 2 → Maternal (M4)',
-    description: 'Trasladar según necesidad: Microscopio ZEISS, Láser CO₂ DEKA + maleta, Carro ORL de Enfermería, Torre ORL y Peso superior. Nota: Consola MEDTRONIC IPC NO se traslada (ya hay otra en M4).',
-    descriptionEu: 'M4ra eraman: ZEISS mikroskopioa, DEKA laserra + maleta, ORL orgatxoa, dorrea eta pisua. MEDTRONIC IPC EZ da eramaten.',
+    description: 'Según programación: Carro de suturas Q2 (cuando esté previsto), Estimulador facial NEUROSIGN V4 (implante coclear, mastoidectomía, timpanoplastia), Láser díodo (estapedectomía) y Cestillos específicos de ORL. Las cajas de instrumental y fungible las prepara y traslada Enfermería.',
+    descriptionEu: 'Programazioaren arabera: Q2ko suturen orga, aurpegiko estimulatzailea, diodo laserra (estapedektomia) eta ORL saskitxoak. Tresneria-kaxak eta fungiblea Erizaintzak eramaten ditu.',
     badge: 'Traslado M4',
     badgeColor: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300',
     targetTab: 'orl_aparataje',
-    keywords: ['maternal', 'm4', 'traslado maternal', 'medtronic', 'quirofano maternal', 'orl', 'q2', 'tabla resumen']
+    keywords: ['maternal', 'm4', 'traslado maternal', 'carro suturas', 'estimulador facial', 'implante coclear', 'mastoidectomia', 'timpanoplastia', 'laser diodo', 'estapedectomia', 'cestillos orl', 'cajas instrumental', 'enfermeria', 'tabla resumen']
   },
 
   // =========================================================================

@@ -18,8 +18,7 @@ import {
   Table as TableIcon,
   CalendarClock,
   Weight,
-  Sliders,
-  Ban
+  Sliders
 } from 'lucide-react';
 import {
   ORL_EQUIPMENT_LIST,
@@ -63,18 +62,24 @@ export const OrlEquipmentSection: React.FC<OrlEquipmentSectionProps> = ({
   const sectionTabs: { id: Q2SectionTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
     { id: 'todos', label: language === 'es' ? 'Guía Completa' : 'Gida Osoa', icon: Layers },
     { id: 'circuito', label: language === 'es' ? 'Programación y Circuito' : 'Programazioa eta Zirkuitua', icon: Compass },
-    { id: 'aparataje', label: language === 'es' ? 'Aparataje (9 Equipos)' : 'Tresneria (9 Ekipo)', icon: Stethoscope },
+    { id: 'aparataje', label: language === 'es' ? 'Aparataje (11 Equipos)' : 'Tresneria (11 Ekipo)', icon: Stethoscope },
     { id: 'posiciones', label: language === 'es' ? 'Posiciones y «Cuernos»' : 'Posizioak eta «Cuernos»', icon: Sliders },
     { id: 'maternal', label: language === 'es' ? 'Traslado Maternal (M4)' : 'Maternal (M4) Garraioa', icon: Truck },
     { id: 'tabla', label: language === 'es' ? 'Tabla Resumen' : 'Laburpen Taula', icon: TableIcon }
   ];
 
-  const getM4BadgeClasses = (val: 'Sí' | 'No' | '-') => {
-    if (val === 'Sí') {
+  const getM4BadgeClasses = (val: string, tone?: 'yes' | 'no' | 'conditional' | 'nursing' | 'pending') => {
+    if (tone === 'yes' || val === 'Sí' || val.startsWith('Sí,')) {
       return 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800';
     }
-    if (val === 'No') {
+    if (tone === 'no' || val === 'No') {
       return 'bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-950/70 dark:text-rose-300 dark:border-rose-800';
+    }
+    if (tone === 'conditional' || val === 'A criterio del cirujano' || val === 'Según cirugía') {
+      return 'bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-950/70 dark:text-amber-300 dark:border-amber-800';
+    }
+    if (tone === 'nursing' || val === 'Los lleva Enfermería') {
+      return 'bg-indigo-100 text-indigo-800 border-indigo-300 dark:bg-indigo-950/70 dark:text-indigo-300 dark:border-indigo-800';
     }
     return 'bg-slate-100 text-slate-700 border-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700';
   };
@@ -122,14 +127,14 @@ export const OrlEquipmentSection: React.FC<OrlEquipmentSectionProps> = ({
               href={`${import.meta.env.BASE_URL}${ORL_GUIDE_PDF}`}
               target="_blank"
               rel="noopener noreferrer"
-              download="Guia_aparataje_ORL_HUN_estructurada_con_traslado_maternal.pdf"
+              download="Guia_aparataje_ORL_HUN_actualizada_traslado_M4.pdf"
               className="px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white transition-all shadow-2xs flex items-center gap-1.5"
             >
               <FileText className="w-3.5 h-3.5" />
               <span>{language === 'es' ? 'Descargar Guía Actualizada (PDF)' : 'Gida Eguneratua (PDF)'}</span>
             </a>
             <span className="px-3 py-1.5 rounded-xl bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-900 text-sky-700 dark:text-sky-300 font-bold text-xs">
-              {language === 'es' ? '9 Equipos · M4' : '9 Ekipo · M4'}
+              {language === 'es' ? '11 Equipos · M4' : '11 Ekipo · M4'}
             </span>
           </div>
         </div>
@@ -380,11 +385,11 @@ export const OrlEquipmentSection: React.FC<OrlEquipmentSectionProps> = ({
       )}
 
       {/* =================================================================== */}
-      {/* SECCIÓN 2: FICHAS DE APARATAJE ESPECÍFICO DE ORL (9 EQUIPOS)        */}
+      {/* SECCIÓN 2: FICHAS DE APARATAJE ESPECÍFICO DE ORL (11 EQUIPOS)       */}
       {/* =================================================================== */}
       {showSection('aparataje') && (
         <div className="space-y-5">
-          {/* Quick Nav Chips for the 9 equipment items */}
+          {/* Quick Nav Chips for the 11 equipment items */}
           <div className="flex overflow-x-auto gap-2 pb-2 no-scrollbar">
             <button
               onClick={() => setSelectedItemTab('all')}
@@ -396,7 +401,7 @@ export const OrlEquipmentSection: React.FC<OrlEquipmentSectionProps> = ({
                   : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-100 shadow-2xs'
               }`}
             >
-              {language === 'es' ? 'Ver Todos (9 Equipos)' : 'Guztiak Ikusi (9 Ekipo)'}
+              {language === 'es' ? 'Ver Todos (11 Equipos)' : 'Guztiak Ikusi (11 Ekipo)'}
             </button>
 
             {ORL_EQUIPMENT_LIST.map((item) => (
@@ -481,8 +486,8 @@ export const OrlEquipmentSection: React.FC<OrlEquipmentSectionProps> = ({
                       <div>
                         <strong className="font-bold text-amber-950 dark:text-amber-100 block">
                           {language === 'es'
-                            ? 'INSTRUCCIÓN DE CARGA OBLIGATORIA:'
-                            : 'KARGA JARRAIBIDE OBLIGATORIOA:'}
+                            ? 'INSTRUCCIÓN DE CARGA OBLIGATORIA (ALMACÉN 3):'
+                            : 'KARGA JARRAIBIDE OBLIGATORIOA (3. BILTEGIA):'}
                         </strong>
                         {language === 'es'
                           ? 'Al sacarla del almacén para utilizarla, DESENCHUFARLA. Al devolverla al almacén, VOLVER A ENCHUFARLA. Dejar el cable recogido y situado de forma que no genere tropiezos.'
@@ -502,8 +507,8 @@ export const OrlEquipmentSection: React.FC<OrlEquipmentSectionProps> = ({
                         </strong>
                         <p>
                           {language === 'es'
-                            ? '1) Trasladar y almacenar SIEMPRE junto con el maletín metálico rotulado «LÁSER». 2) Distinguir del LÁSER BLUE (equipo pequeño que traen los otorrinos desde consulta): si en programación figura «LÁSER BLUE», NO acercar este láser CO₂ al quirófano.'
-                            : '1) BETI «LÁSER» maleta metalikoarekin eraman eta gorde. 2) Programazioan «LÁSER BLUE» agertzen bada, EZ hurbildu CO₂ laser hau ebakigelara.'}
+                            ? '1) Trasladar y almacenar SIEMPRE junto con el maletín metálico rotulado «LÁSER». 2) Distinguir del LÁSER BLUE (equipo pequeño que traen los otorrinos desde consulta): si en programación figura «LÁSER BLUE», no acercar el láser CO₂ del quirófano, ya que se encuentra en la consulta de procedimientos de ORL.'
+                            : '1) BETI «LÁSER» maleta metalikoarekin eraman eta gorde. 2) Programazioan «LÁSER BLUE» agertzen bada, EZ hurbildu CO₂ laserra (ORL kontsultan dago).'}
                         </p>
                       </div>
                     </div>
@@ -514,21 +519,21 @@ export const OrlEquipmentSection: React.FC<OrlEquipmentSectionProps> = ({
                       <Weight className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                       <div>
                         <strong className="font-bold text-amber-950 dark:text-amber-100 block">
-                          COLOCACIÓN SEGURA DEL CONTRAPESO (ABREBOCAS):
+                          COLOCACIÓN SEGURA DEL CONTRAPESO (LARINGOSCOPIO RÍGIDO Y FK + LLAVE):
                         </strong>
                         Hace de contrapeso cuando se despliega el brazo articulado que sujeta el abrebocas. Se coloca{' '}
-                        <strong>encima de una mesa metálica situada encima del pecho del paciente</strong>.{' '}
-                        <strong>NO colocarlo directamente sobre el paciente.</strong>
+                        <strong>encima de una mesa metálica situada encima del pecho del paciente con un almohadillado</strong>.{' '}
+                        <strong>No colocarlo directamente sobre el paciente.</strong>
                       </div>
                     </div>
                   )}
 
                   {isMedtronic && (
                     <div className="mt-4 p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 flex items-start gap-3 text-xs text-slate-800 dark:text-slate-200 font-medium">
-                      <Ban className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
+                      <Info className="w-5 h-5 text-sky-600 dark:text-sky-400 shrink-0 mt-0.5" />
                       <div>
-                        <strong className="font-bold block">TRASLADO A MATERNAL (M4): NO SE TRASLADA</strong>
-                        Esta consola NO se traslada al Quirófano Maternal porque ya disponen de otra en el M4. Antes de cualquier traslado, revisar programación y confirmar con Enfermería si se requiere otra consola.
+                        <strong className="font-bold block">TRASLADO A MATERNAL (M4): CONFIRMAR EXCEPCIONES CON ENFERMERÍA</strong>
+                        Antes de solicitar un traslado, consultar la programación quirúrgica y confirmar con Enfermería si existe alguna excepción que requiera otra consola (en la Tabla Resumen figura «Sí · Foto 2.3», con nota de que el M4 ya dispone de otra consola).
                       </div>
                     </div>
                   )}
@@ -537,8 +542,8 @@ export const OrlEquipmentSection: React.FC<OrlEquipmentSectionProps> = ({
                     <div className="mt-4 p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-300 dark:border-sky-800 flex items-start gap-3 text-xs text-sky-900 dark:text-sky-200 font-medium">
                       <Info className="w-5 h-5 text-sky-600 dark:text-sky-400 shrink-0 mt-0.5" />
                       <div>
-                        <strong className="font-bold block">INCORPORACIÓN PENDIENTE EN EL HUN:</strong>
-                        Equipo de grandes dimensiones con dos pantallas (ORBEYE). Una vez recibido en el HUN, se acordará su ubicación y protocolo logístico definitivo.
+                        <strong className="font-bold block">EXOSCOPIO CON PANTALLAS · PROTOCOLO EN DEFINICIÓN:</strong>
+                        Equipo de grandes dimensiones con dos pantallas. Una vez recibido completamente en el HUN, se acordará su ubicación definitiva y protocolo logístico.
                       </div>
                     </div>
                   )}
@@ -571,11 +576,9 @@ export const OrlEquipmentSection: React.FC<OrlEquipmentSectionProps> = ({
                         </div>
                       </div>
                       <p className="text-[11px] text-slate-500 text-center font-medium italic">
-                        {item.isPending
-                          ? 'Imagen orientativa del Exoscopio (ORBEYE · 2 pantallas)'
-                          : language === 'es'
-                          ? `Fotografía de referencia Q2: ${item.name}`
-                          : `2. Ebakigelako argazkia: ${item.nameEu || item.name}`}
+                        {language === 'es'
+                          ? `Fotografía de referencia Q2 (2.${item.itemNumber}): ${item.name}`
+                          : `2. Ebakigelako argazkia (2.${item.itemNumber}): ${item.nameEu || item.name}`}
                       </p>
 
                       {item.secondaryPhoto && (
@@ -585,14 +588,14 @@ export const OrlEquipmentSection: React.FC<OrlEquipmentSectionProps> = ({
                               setSelectedPhotoModal({
                                 src: `${import.meta.env.BASE_URL}${item.secondaryPhoto}`,
                                 alt: item.secondaryPhotoCaption || item.name,
-                                name: `${item.name} - Detalle Superior`
+                                name: `${item.name} · ${item.secondaryPhotoLabel || 'Detalle'}`
                               })
                             }
                             className="relative rounded-xl overflow-hidden border border-sky-300 dark:border-sky-800 bg-slate-950 group cursor-pointer aspect-video flex items-center justify-center shadow-xs"
                           >
                             <img
                               src={`${import.meta.env.BASE_URL}${item.secondaryPhoto}`}
-                              alt="Detalle superior"
+                              alt={item.secondaryPhotoLabel || 'Detalle adicional'}
                               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                               loading="lazy"
                             />
@@ -602,13 +605,13 @@ export const OrlEquipmentSection: React.FC<OrlEquipmentSectionProps> = ({
                                 <span>{language === 'es' ? 'Ver detalle ampliado' : 'Xehetasuna handitu'}</span>
                               </span>
                               <span className="text-[9px] text-sky-200 bg-sky-950/80 px-1.5 py-0.5 rounded font-bold">
-                                Peso Metálico
+                                {item.secondaryPhotoLabel || 'Detalle'}
                               </span>
                             </div>
                           </div>
                           <p className="text-[11px] text-sky-900 dark:text-sky-200 leading-tight p-2.5 rounded-xl bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-900 font-medium">
                             <strong className="block text-sky-950 dark:text-sky-100 mb-0.5 font-bold">
-                              {language === 'es' ? 'Detalle de la parte superior:' : 'Goiko parteko xehetasuna:'}
+                              {item.secondaryPhotoLabel || (language === 'es' ? 'Detalle adicional:' : 'Xehetasun gehigarria:')}
                             </strong>
                             {language === 'es' ? item.secondaryPhotoCaption : item.secondaryPhotoCaptionEu}
                           </p>
@@ -800,29 +803,51 @@ export const OrlEquipmentSection: React.FC<OrlEquipmentSectionProps> = ({
               </div>
             </div>
 
-            {/* Infografías y fotografía real de Sniffing */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+            {/* Infografías y fotografías reales de posiciones ORL */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 pt-2">
               {ORL_POSITIONS_DATA.images.map((img, idx) => (
                 <div
                   key={idx}
                   onClick={() =>
                     setSelectedPhotoModal({
-                      src: `${import.meta.env.BASE_URL}${img.src}`,
+                      src: `${import.meta.env.BASE_URL}${img.secondarySrc || img.src}`,
                       alt: img.title,
                       name: img.title
                     })
                   }
-                  className={`rounded-2xl border overflow-hidden cursor-pointer group transition-all hover:shadow-md ${
+                  className={`rounded-2xl border overflow-hidden cursor-pointer group transition-all hover:shadow-md flex flex-col justify-between ${
                     nightMode ? 'bg-slate-950 border-slate-800' : 'bg-white border-slate-200'
                   }`}
                 >
                   <div className="aspect-[16/10] bg-slate-950 overflow-hidden relative">
-                    <img
-                      src={`${import.meta.env.BASE_URL}${img.src}`}
-                      alt={img.title}
-                      className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
-                      loading="lazy"
-                    />
+                    {img.secondarySrc ? (
+                      <div className="w-full h-full grid grid-cols-2 gap-0.5 bg-slate-900">
+                        <img
+                          src={`${import.meta.env.BASE_URL}${img.src}`}
+                          alt={`${img.title} esquema`}
+                          className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                          loading="lazy"
+                        />
+                        <img
+                          src={`${import.meta.env.BASE_URL}${img.secondarySrc}`}
+                          alt={`${img.title} quirófano`}
+                          className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                          loading="lazy"
+                        />
+                      </div>
+                    ) : (
+                      <img
+                        src={`${import.meta.env.BASE_URL}${img.src}`}
+                        alt={img.title}
+                        className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                        loading="lazy"
+                      />
+                    )}
+                    {img.badgeLabel && (
+                      <span className="absolute top-2 left-2 text-[10px] font-black text-white bg-sky-700/90 backdrop-blur-xs px-2.5 py-1 rounded-lg border border-sky-400/40 shadow-xs">
+                        {img.badgeLabel}
+                      </span>
+                    )}
                     <span className="absolute bottom-2 right-2 text-[10px] font-bold text-white bg-black/70 px-2 py-1 rounded-lg flex items-center gap-1">
                       <Maximize2 className="w-3 h-3" />
                       <span>Ampliar</span>
@@ -830,7 +855,7 @@ export const OrlEquipmentSection: React.FC<OrlEquipmentSectionProps> = ({
                   </div>
                   <div className="p-3 space-y-0.5">
                     <h4 className="text-xs font-extrabold text-slate-900 dark:text-white">{img.title}</h4>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">{img.caption}</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">{img.caption}</p>
                   </div>
                 </div>
               ))}
@@ -935,7 +960,7 @@ export const OrlEquipmentSection: React.FC<OrlEquipmentSectionProps> = ({
               }`}
             >
               <h3 className="text-xs font-extrabold uppercase tracking-wider text-sky-800 dark:text-sky-300">
-                Listado de material a trasladar (según necesidad)
+                Material a preparar y trasladar al M4 (según programación quirúrgica)
               </h3>
               <ul className="space-y-2 text-xs text-slate-800 dark:text-slate-200">
                 {ORL_MATERNAL_TRANSFER.itemsToTransfer.map((item, idx) => (
@@ -945,9 +970,9 @@ export const OrlEquipmentSection: React.FC<OrlEquipmentSectionProps> = ({
                   </li>
                 ))}
               </ul>
-              <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-800 text-xs text-rose-900 dark:text-rose-200 flex items-start gap-2">
-                <Ban className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
-                <span className="font-bold">{ORL_MATERNAL_TRANSFER.excludedNote}</span>
+              <div className="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-300 dark:border-indigo-800 text-xs text-indigo-950 dark:text-indigo-200 flex items-start gap-2">
+                <Info className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
+                <span className="font-semibold leading-relaxed">{ORL_MATERNAL_TRANSFER.nursingNote}</span>
               </div>
             </div>
 
@@ -1047,7 +1072,8 @@ export const OrlEquipmentSection: React.FC<OrlEquipmentSectionProps> = ({
                     <td className="p-3 text-center align-top">
                       <span
                         className={`inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-black border ${getM4BadgeClasses(
-                          row.transferM4
+                          row.transferM4,
+                          row.transferM4Tone
                         )}`}
                       >
                         {row.transferM4}

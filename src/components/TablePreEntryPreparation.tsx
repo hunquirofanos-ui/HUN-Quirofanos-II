@@ -1106,7 +1106,7 @@ export const TablePreEntryPreparation: React.FC<TablePreEntryPreparationProps> =
                   className="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-2xs self-start sm:self-auto"
                 >
                   <Stethoscope className="w-3.5 h-3.5" />
-                  <span>{language === 'es' ? 'Ver Guía y Aparataje ORL (9 Equipos)' : 'ORL Gida eta Tresneria (9 Ekipo)'}</span>
+                  <span>{language === 'es' ? 'Ver Guía y Aparataje ORL (11 Equipos)' : 'ORL Gida eta Tresneria (11 Ekipo)'}</span>
                 </button>
               )}
             </div>
@@ -1169,11 +1169,11 @@ export const TablePreEntryPreparation: React.FC<TablePreEntryPreparationProps> =
                 </li>
                 <li className="flex items-start gap-2">
                   <Check className="w-3.5 h-3.5 text-sky-600 shrink-0 mt-0.5" />
-                  <span><strong>Soporte cervical bimanual (Roser / Proetz):</strong> Sostener y acunar manualmente el occipucio durante todo el deslizamiento hasta la fijación por Cirugía/Anestesia.</span>
+                  <span><strong>Cirugía abierta y microcirugía laríngea:</strong> Brazos metidos/cazados sin braceros; en abierta, sostener el occipucio y colocar el rodillo bajo los omóplatos (nunca sobre el hueco entre acolchados negros).</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <Check className="w-3.5 h-3.5 text-sky-600 shrink-0 mt-0.5" />
-                  <span><strong>Criterio Drª Uzcanga:</strong> Instalar «Cuernos» siempre que opere la Drª Uzcanga (con independencia de la técnica) y acercar la silla regulable desenchufada.</span>
+                  <span><strong>Criterio Drª Uzcanga:</strong> Instalar «Cuernos» siempre que opere la Drª Uzcanga y acercar la silla regulable desenchufada (Almacén 3).</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <Check className="w-3.5 h-3.5 text-sky-600 shrink-0 mt-0.5" />
@@ -1234,17 +1234,17 @@ export const TablePreEntryPreparation: React.FC<TablePreEntryPreparationProps> =
               ))}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-              {ORL_POSITIONS_DATA.images.slice(2, 4).map((posImg, iIdx) => (
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              {ORL_POSITIONS_DATA.images.map((posImg, iIdx) => (
                 <div
                   key={iIdx}
-                  onClick={() => setSelectedSheetModal(`${import.meta.env.BASE_URL}${posImg.src}`)}
+                  onClick={() => setSelectedSheetModal(`${import.meta.env.BASE_URL}${posImg.secondarySrc || posImg.src}`)}
                   className={`p-2.5 rounded-xl border cursor-pointer flex items-center gap-3 hover:border-sky-400 transition-colors ${
                     nightMode ? 'bg-slate-950/60 border-slate-800' : 'bg-sky-50/30 border-sky-200'
                   }`}
                 >
                   <img
-                    src={`${import.meta.env.BASE_URL}${posImg.src}`}
+                    src={`${import.meta.env.BASE_URL}${posImg.secondarySrc || posImg.src}`}
                     alt={posImg.title}
                     className="w-20 h-14 object-cover rounded-lg shrink-0 bg-slate-950"
                   />

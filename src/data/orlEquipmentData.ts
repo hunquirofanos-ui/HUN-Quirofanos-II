@@ -1,3 +1,14 @@
+export type M4TransferStatus =
+  | 'Sí'
+  | 'No'
+  | 'A criterio del cirujano'
+  | 'Sí, cuando esté previsto'
+  | 'Sí, en esas cirugías'
+  | 'Sí, en estapedectomía'
+  | 'Según cirugía'
+  | 'Los lleva Enfermería'
+  | '-';
+
 export interface OrlEquipmentItem {
   id: string;
   itemNumber: number;
@@ -5,11 +16,13 @@ export interface OrlEquipmentItem {
   nameEu?: string;
   originalPhoto: string;
   secondaryPhoto?: string;
+  secondaryPhotoLabel?: string;
   secondaryPhotoCaption?: string;
   secondaryPhotoCaptionEu?: string;
   badge: string;
   location: string;
-  transferM4: 'Sí' | 'No' | '-';
+  transferM4: M4TransferStatus;
+  transferM4Detail?: string;
   isPending?: boolean;
   mainFunction: string;
   mainFunctionEu?: string;
@@ -28,7 +41,8 @@ export interface OrlSummaryTableRow {
   transferAndFoldingProtocol: string;
   handlingPrecautions: string;
   associatedAccessories: string;
-  transferM4: 'Sí' | 'No' | '-';
+  transferM4: string;
+  transferM4Tone: 'yes' | 'no' | 'conditional' | 'nursing' | 'pending';
 }
 
 export interface OrlPositionGuide {
@@ -40,8 +54,17 @@ export interface OrlPositionGuide {
   criticalAlert?: string;
 }
 
-export const ORL_PANORAMIC_PHOTO = 'assets/aistudio/ee926c55b711c8b2b1fd7f640aff27bd7789544b76f87c5f9b257fedd74a2574_4267f004.png';
-export const ORL_GUIDE_PDF = 'assets/aistudio/Guia_aparataje_ORL_HUN_estructurada_con_traslado_maternal_3_70910c20.pdf';
+export interface OrlPositionImage {
+  src: string;
+  secondarySrc?: string;
+  badgeLabel?: string;
+  title: string;
+  caption: string;
+}
+
+export const ORL_PANORAMIC_PHOTO = 'assets/q2_orl_v3/obj_15.jpg';
+export const ORL_CLEAN_PANORAMIC_PHOTO = 'assets/q2_orl_v3/obj_110.jpg';
+export const ORL_GUIDE_PDF = 'assets/aistudio/Guia_aparataje_ORL_HUN_actualizada_traslado_M4_13ceeb6c.pdf';
 
 export const ORL_DOC_META = {
   titleEs: 'Guía Resumida de Aparataje y Protocolos de ORL',
@@ -74,10 +97,11 @@ export const ORL_EQUIPMENT_LIST: OrlEquipmentItem[] = [
     itemNumber: 1,
     name: 'Microscopio Quirúrgico ZEISS',
     nameEu: 'ZEISS Mikroskopio Kirurgikoa',
-    originalPhoto: 'assets/q2_orl_actualizada/obj_25.jpg',
+    originalPhoto: 'assets/q2_orl_v3/obj_25.jpg',
     badge: 'Microcirugía Otológica & Laringe',
-    location: 'Quirófano 2 (ORL BQG 2)',
+    location: 'Quirófano 2 (ORL · BQG 2)',
     transferM4: 'Sí',
+    transferM4Detail: 'Sí (Foto 2.1)',
     mainFunction:
       'Equipo óptico montado sobre soporte móvil, utilizado para proporcionar magnificación e iluminación del campo quirúrgico en procedimientos que requieren visión ampliada.',
     mainFunctionEu:
@@ -98,7 +122,7 @@ export const ORL_EQUIPMENT_LIST: OrlEquipmentItem[] = [
       '3. Para realizar el plegado, el equipo debe estar conectado a la corriente y la maniobra se realiza mediante el panel de control del microscopio.',
       '4. Una vez plegado, comprobar visualmente que el brazo queda recogido y estable; recoger los cables para evitar enganches.',
       '5. Durante el traslado, avanzar despacio, vigilar el paso por puertas y esquinas y evitar golpes, tirones o movimientos bruscos.',
-      '6. Bloquear frenos al emplazarlo en el lateral indicado en quirófano y colocar funda protectora al finalizar.'
+      '6. No forzar manualmente articulaciones ni accionar controles cuya función no se conozca. Si el panel no responde o el brazo no se pliega, detener la maniobra y avisar a Enfermería / Electromedicina.'
     ],
     celadorDutiesEu: [
       '1. Garraioa beti BI PERTSONEN ARTEAN. Mugimenduak koordinatu abiatu aurretik.',
@@ -106,12 +130,12 @@ export const ORL_EQUIPMENT_LIST: OrlEquipmentItem[] = [
       '3. Tolesteko, ekipoak korrontera konektatuta egon behar du eta mikroskopioaren aginte-panelaren bidez egiten da.',
       '4. Behin tolestuta, besoa jasota eta egonkor dagoela egiaztatu eta kableak bildu.',
       '5. Garraioan astiro joan, ateak eta kantoiak zaindu, kolpeak eta tirakadak saihestuz.',
-      '6. Ebakigelan adierazitako alboan kokatzean balaztak blokeatu.'
+      '6. Ez behartu artikulazioak; panelak erantzuten ez badu, Erizaintza / Elektromedizinari abisatu.'
     ],
     precautionsAndWarnings: [
       'No forzar manualmente articulaciones ni accionar controles cuya función no se conozca.',
       'Si el panel no responde o el brazo no se pliega, detener la maniobra y avisar a Enfermería / Electromedicina.',
-      'No tocar bajo ningún concepto las lentes ópticas.'
+      'No tocar bajo ningún concepto las lentes ópticas y bloquear frenos tras su ubicación.'
     ],
     precautionsAndWarningsEu: [
       'Ez behartu eskuz artikulazioak eta ez erabili ezagutzen ez diren aginteak.',
@@ -124,17 +148,19 @@ export const ORL_EQUIPMENT_LIST: OrlEquipmentItem[] = [
     itemNumber: 2,
     name: 'Torre de Vídeo-Endoscopia KARL STORZ',
     nameEu: 'KARL STORZ Bideo-Endoskopia Dorrea',
-    originalPhoto: 'assets/q2_orl_actualizada/obj_28.jpg',
-    secondaryPhoto: 'assets/q2_orl_actualizada/obj_33.jpg',
+    originalPhoto: 'assets/q2_orl_v3/obj_28.jpg',
+    secondaryPhoto: 'assets/q2_orl_v3/obj_35.jpg',
+    secondaryPhotoLabel: 'Mesa soporte / Peso',
     secondaryPhotoCaption:
-      'Peso metálico / pieza metálica de apoyo en la zona superior de la torre KARL STORZ. Hace de contrapeso cuando se despliega el brazo articulado que sujeta el abrebocas.',
+      'Mesa soporte o peso metálico en la zona superior de la torre KARL STORZ (Foto 2.5). Hace de contrapeso cuando se despliega el brazo articulado que sujeta el abrebocas.',
     secondaryPhotoCaptionEu:
-      'KARL STORZ dorrearen goialdean dagoen pisu metalikoa / laguntza-pieza: aho-irekigailua eusten duen beso artikulatua zabaltzean kontrapisu gisa erabiltzen da.',
+      'KARL STORZ dorrearen goialdean dagoen laguntza-pieza / pisu metalikoa: aho-irekigailuaren besoa zabaltzean kontrapisua egiten du.',
     badge: 'CENS & Rinología Endoscópica',
     location: 'Quirófano 2 (ORL · Zona Podal)',
-    transferM4: 'Sí',
+    transferM4: 'No',
+    transferM4Detail: 'No se traslada a M4',
     mainFunction:
-      'Carro con monitor y módulos de vídeo-endoscopia para visualización de imágenes durante exploraciones y procedimientos de ORL. Incluye en su zona superior una pieza metálica / bandeja de apoyo (contrapeso del brazo articulado del abrebocas).',
+      'Carro con monitor y módulos de vídeo-endoscopia para visualización de imágenes durante exploraciones y procedimientos de ORL. Incluye una pieza metálica / bandeja superior de apoyo (contrapeso del brazo articulado del abrebocas).',
     mainFunctionEu:
       'ORLko miaketa eta prozeduretan irudiak ikusteko monitorea eta bideo-endoskopia moduluak dituen orga. Goialdean laguntza-pieza metalikoa darama.',
     orlApplications: [
@@ -148,21 +174,21 @@ export const ORL_EQUIPMENT_LIST: OrlEquipmentItem[] = [
       'Aho-irekigailuaren beso artikulatua behar duten prozedurak.'
     ],
     celadorDuties: [
-      'Trasladar con cuidado, comprobando que todos los elementos (incluida la pieza metálica superior) estén colocados de forma estable.',
+      'Trasladar con cuidado, comprobando que los elementos estén colocados de forma estable.',
       'Posicionar la torre de endoscopia en la zona podal (pies del paciente) o contralateral al cirujano según indicación.',
-      'Evitar tirones, atrapamientos o tensiones en cables, fibra óptica y conexiones.',
-      'Devolver el conjunto a su ubicación habitual manteniendo el peso/pieza metálica siempre asociado al conjunto de la torre de ORL.'
+      'Evitar tirones, atrapamientos o tensiones en cables y conexiones.',
+      'Devolver el conjunto a su ubicación habitual manteniendo la pieza metálica / peso asociada al conjunto de la torre de ORL.'
     ],
     celadorDutiesEu: [
-      'Kontuz eraman, elementu guztiak (goiko pieza metalikoa barne) egonkor daudela egiaztatuz.',
+      'Kontuz eraman, elementu guztiak egonkor daudela egiaztatuz.',
       'Endoskopia-dorrea zona podalean (oinetan) edo zirujauaren aurkako aldean kokatu.',
-      'Kableetan eta zuntz optikoan tirakadak eta harrapaketak saihestu.',
+      'Kableetan eta konexioetan tirakadak eta harrapaketak saihestu.',
       'Ohiko tokira itzultzean, pieza metalikoa beti dorreari lotuta mantendu.'
     ],
     precautionsAndWarnings: [
       'No desconectar, reconectar ni modificar configuraciones técnicas por iniciativa propia.',
       'No modificar el montaje ni utilizar la pieza metálica/bandeja superior de forma distinta a la indicada por el personal responsable.',
-      'No colocar la pieza metálica directamente sobre el paciente (se coloca encima de una mesa metálica situada sobre el pecho).'
+      'No colocar la pieza metálica directamente sobre el paciente (se coloca encima de una mesa metálica situada encima del pecho con un almohadillado).'
     ],
     precautionsAndWarningsEu: [
       'Ez deskonektatu, birkonektatu edo konfigurazio teknikoak aldatu zure kabuz.',
@@ -175,10 +201,11 @@ export const ORL_EQUIPMENT_LIST: OrlEquipmentItem[] = [
     itemNumber: 3,
     name: 'Consola MEDTRONIC IPC',
     nameEu: 'MEDTRONIC IPC Kontsola',
-    originalPhoto: 'assets/q2_orl_actualizada/obj_29.jpg',
-    badge: 'Instrumental Motorizado · NO a M4',
+    originalPhoto: 'assets/q2_orl_v3/obj_31.jpg',
+    badge: 'Instrumental Motorizado · Revisar M4',
     location: 'Quirófano 2 (Soporte vertical rodable)',
-    transferM4: 'No',
+    transferM4: 'Sí',
+    transferM4Detail: 'Tabla: Sí (Foto 2.3) · Nota M4: M4 dispone de otra consola',
     mainFunction:
       'Consola de control para instrumental motorizado compatible (fresas de alta velocidad y microdebrider). Puede emplearse con distintos accesorios según la configuración clínica.',
     mainFunctionEu:
@@ -186,27 +213,27 @@ export const ORL_EQUIPMENT_LIST: OrlEquipmentItem[] = [
     orlApplications: [
       'Mastoidectomía con fresado óseo en cirugía otológica.',
       'Microdebrider en Cirugía Endoscópica Nasosinusal (CENS).',
-      'Nota Quirófano Maternal (M4): NO se traslada al M4 porque ya disponen de otra consola allí.'
+      'Nota Quirófano Maternal (M4): confirmar con Enfermería si existe excepción, ya que en M4 se dispone de otra consola.'
     ],
     orlApplicationsEu: [
       'Mastoidektomia hezur-fresaketarekin belarri-kirurgian.',
       'Mikrodebriderra CENS kirurgian.',
-      'Maternal Ebakigela (M4) oharra: EZ da M4ra eramaten bertan beste bat baitago.'
+      'Maternal Ebakigela (M4) oharra: Erizaintzarekin baieztatu salbuespenik dagoen (M4an beste kontsola bat dago).'
     ],
     celadorDuties: [
       'Antes de solicitar un traslado, consultar la programación quirúrgica y confirmar con Enfermería si existe alguna excepción que requiera otra consola.',
       'Trasladar sujetando con firmeza el mástil vertical rodable a velocidad controlada.',
       'Acercar y situar el pedal de control conforme a la indicación del equipo quirúrgico.',
-      'Recordar en traslados a Maternal (M4): esta consola NO se traslada al disponer de otra en M4.'
+      'Tener presente la nota del protocolo sobre Maternal (M4): confirmar siempre con Enfermería antes de moverla.'
     ],
     celadorDutiesEu: [
       'Lekualdaketa eskatu aurretik, programazio kirurgikoa kontsultatu eta Erizaintzarekin baieztatu beste kontsola bat behar den.',
       'Zutoina tinko helduta eraman abiadura kontrolatuan.',
-      'Maternalera (M4) egindako lekualdaketetan gogoratu: kontsola hau EZ da eramaten M4an beste bat dagoelako.'
+      'Maternalera (M4) eraman aurretik Erizaintzarekin egiaztatu.'
     ],
     precautionsAndWarnings: [
-      'No manipular parámetros, conexiones clínicas ni configuraciones.',
-      'Comunicar cualquier anomalía al personal responsable.',
+      'No manipular parámetros, conexiones clínicas ni configuraciones. Comunicar cualquier anomalía al personal responsable.',
+      'Nota de la Tabla Resumen: no se traslada al Quirófano Maternal por disponer de otra en el M4 (confirmar excepciones con Enfermería).',
       'Centro de gravedad elevado en el pie rodable: evitar movimientos bruscos.'
     ],
     precautionsAndWarningsEu: [
@@ -218,161 +245,162 @@ export const ORL_EQUIPMENT_LIST: OrlEquipmentItem[] = [
   {
     id: 'sillon-clinico',
     itemNumber: 4,
-    name: 'Sillón Clínico Regulable',
-    nameEu: 'Besaulki Kliniko Erregulagarria',
-    originalPhoto: 'assets/q2_orl_actualizada/obj_32.jpg',
-    badge: 'Uso Clínico & Exploración',
-    location: 'Quirófano 2 / Entorno ORL',
-    transferM4: 'No',
+    name: 'Sillón Clínico Regulable (dentro del Q2)',
+    nameEu: 'Besaulki Kliniko Erregulagarria (Q2 barruan)',
+    originalPhoto: 'assets/q2_orl_v3/obj_32.jpg',
+    badge: 'Dentro del Q2 · Uso Clínico',
+    location: 'Dentro del Quirófano 2 (ORL)',
+    transferM4: 'A criterio del cirujano',
+    transferM4Detail: 'A criterio del cirujano (Foto 2.4)',
     mainFunction:
-      'Sillón con apoyos y elementos de regulación para uso clínico en procedimientos y exploraciones de Otorrinolaringología.',
+      'Sillón con apoyos y elementos de regulación para uso clínico ubicado dentro del Quirófano 2.',
     mainFunctionEu:
-      'Erabilera klinikorako euskarri eta erregulazio-elementuak dituen besaulkia.',
+      'Q2 barruan dagoen erabilera klinikorako euskarri eta erregulazio-elementuak dituen besaulkia.',
     orlApplications: [
-      'Exploración nasofaringolaríngea y procedimientos realizados en sedestación o posición clínica regulada.',
-      'Curas y manipulaciones específicas de ORL bajo indicación sanitaria.'
+      'Exploración y procedimientos de ORL realizados en sedestación o posición clínica regulada.',
+      'Traslado al M4 únicamente a criterio del cirujano (Foto 2.4).'
     ],
     orlApplicationsEu: [
-      'Miaketa nasofaringolaringeoa eta eserita egiten diren prozedurak.',
-      'ORLko sendaketa eta manipulazio espezifikoak.'
+      'Eserita edo posizio kliniko erregulatuan egiten diren ORL prozedurak.',
+      'M4ra lekualdatzea zirujauaren irizpidearen arabera.'
     ],
     celadorDuties: [
       'Colaborar en su traslado y colocación evitando golpes contra marcos de puertas o paredes.',
-      'Comprobar que queda estable, frenado y correctamente ubicado antes de su uso.',
-      'Desinfectar superficies tras el procedimiento según protocolo HUN.'
+      'Comprobar que queda estable y correctamente ubicado antes de su uso.',
+      'Trasladar a M4 solo si lo indica el cirujano conforme a la programación.'
     ],
     celadorDutiesEu: [
       'Lekualdatzean eta kokatzean lagundu kolpeak saihestuz.',
-      'Egonkor eta behar bezala kokatuta geratzen dela egiaztatu.',
-      'Prozeduraren ondoren gainazalak desinfektatu.'
+      'Egonkor eta behar bezala kokatuta geratzen dela egiaztatu.'
     ],
     precautionsAndWarnings: [
       'No modificar ajustes o posiciones clínicas sin indicación del personal sanitario.',
-      'Comprobar siempre la estabilidad y bloqueo de frenos.'
+      'Comprobar que queda estable y correctamente ubicado.'
     ],
     precautionsAndWarningsEu: [
       'Ez aldatu doikuntzarik edo posizio klinikorik osasun-langileen agindurik gabe.',
-      'Beti egiaztatu egonkortasuna eta balaztak.'
+      'Egonkor eta behar bezala kokatuta dagoela egiaztatu.'
     ]
   },
   {
     id: 'peso-metalico',
     itemNumber: 5,
-    name: 'Peso Metálico / Pieza Metálica de Apoyo',
-    nameEu: 'Pisu Metalikoa / Laguntza-Pieza Metalikoa',
-    originalPhoto: 'assets/q2_orl_actualizada/obj_33.jpg',
-    badge: 'Contrapeso Abrebocas · Torre STORZ',
+    name: 'Mesa Soporte o Peso para Laringoscopio Rígido y FK (Abrebocas) + Llave',
+    nameEu: 'Laringoskopio Zurrun eta FK-rako (Aho-irekigailua) Euskarri Mahaia / Pisua + Giltza',
+    originalPhoto: 'assets/q2_orl_v3/obj_35.jpg',
+    badge: 'Laringoscopio Rígido & FK + Llave',
     location: 'Zona superior de la Torre KARL STORZ (Q2)',
-    transferM4: 'Sí',
+    transferM4: 'No',
+    transferM4Detail: 'Asociado a la Torre KARL STORZ (Q2)',
     mainFunction:
-      'Elemento metálico ubicado en la zona superior de la torre KARL STORZ. Su función confirmada es hacer de contrapeso cuando se despliega el brazo articulado que sujeta el abrebocas.',
+      'Elemento metálico fotografiado en la zona superior de la torre KARL STORZ. Su función es hacer de contrapeso cuando se despliega el brazo articulado que sujeta el abrebocas (laringoscopio rígido y FK + llave).',
     mainFunctionEu:
-      'KARL STORZ dorrearen goialdean kokatutako elementu metalikoa. Bere funtzioa aho-irekigailua eusten duen beso artikulatua zabaltzean kontrapisua egitea da.',
+      'KARL STORZ dorrearen goialdean kokatutako elementu metalikoa. Aho-irekigailua (laringoskopio zurruna eta FK + giltza) eusten duen beso artikulatua zabaltzean kontrapisua egitea da bere funtzioa.',
     orlApplications: [
-      'Amigdalotomías, faringoplastias y microcirugías transorales con brazo articulado que sujeta el abrebocas.',
-      'Se traslada también al Quirófano Maternal (M4) junto con la Torre de ORL cuando corresponde.'
+      'Microcirugía laríngea y procedimientos con laringoscopio rígido o abrebocas FK + llave.',
+      'Soporte estable del brazo articulado sin transmitir presión al tórax del paciente.'
     ],
     orlApplicationsEu: [
-      'Amigdalotomiak eta aho-irekigailua eusteko beso artikulatua behar duten prozedurak.',
-      'Maternal Ebakigelara (M4) eramaten da ORL dorrearekin batera behar denean.'
+      'Laringeko mikrokirurgia eta laringoskopio zurruna edo FK aho-irekigailua behar duten prozedurak.',
+      'Beso artikulatuaren euskarri egonkorra pazientearen bularrean presiorik eragin gabe.'
     ],
     celadorDuties: [
-      'Localizarlo siempre en la parte superior de la torre KARL STORZ; mantenerlo asociado a dicho conjunto tanto en Q2 como en devoluciones desde M4.',
-      'Manipular con firmeza al retirarlo o colocarlo sobre la mesa metálica situada encima del pecho del paciente (bajo indicación del personal responsable).',
-      'Al finalizar la cirugía, limpiar y devolverlo a su ubicación habitual en la parte superior de la torre de ORL.'
+      'Localizarlo siempre en la zona superior de la torre KARL STORZ y mantenerlo asociado al conjunto.',
+      'Colocarlo encima de una mesa metálica situada encima del pecho del paciente CON UN ALMOHADILLADO (bajo indicación del personal responsable).',
+      'Al finalizar, limpiar y devolver el peso junto con su llave a su ubicación habitual en la parte superior de la torre.'
     ],
     celadorDutiesEu: [
-      'Beti KARL STORZ dorrearen goialdean kokatua egon behar du; dorreari lotuta mantendu bai Q2n bai M4tik itzultzean.',
-      'Pazientearen bularraren gainean kokatutako mahai metalikoaren gainean jartzean tinko heldu.',
-      'Amaitzean garbitu eta ohiko tokira (ORL dorrearen goialdera) itzuli.'
+      'Beti KARL STORZ dorrearen goialdean kokatua egon behar du.',
+      'Pazientearen bularraren gainean kokatutako mahai metalikoaren gainean jarri BIGUNGARRI BATEKIN.',
+      'Amaitzean garbitu eta ohiko tokira itzuli giltzarekin batera.'
     ],
     precautionsAndWarnings: [
-      'SE COLOCA ENCIMA DE UNA MESA METÁLICA SITUADA ENCIMA DEL PECHO DEL PACIENTE. NO COLOCARLO DIRECTAMENTE SOBRE EL PACIENTE.',
+      'SE COLOCA ENCIMA DE UNA MESA METÁLICA SITUADA ENCIMA DEL PECHO DEL PACIENTE CON UN ALMOHADILLADO. NO COLOCARLO DIRECTAMENTE SOBRE EL PACIENTE.',
       'No modificar el montaje ni utilizar la pieza metálica / bandeja superior de forma distinta a la indicada por el personal responsable.',
-      'Elemento pesado: sujetar firmemente para evitar caídas accidentales.'
+      'Elemento pesado: sujetar firmemente junto con su llave para evitar caídas.'
     ],
     precautionsAndWarningsEu: [
-      'PAZIENTEAREN BULARRAREN GAINEAN KOKATUTAKO MAHAI METALIKOAREN GAINEAN JARTZEN DA. INOIZ EZ JARRI ZUZENEAN PAZIENTEAREN GAINEAN.',
+      'PAZIENTEAREN BULARRAREN GAINEKO MAHAI METALIKOAREN GAINEAN JARTZEN DA BIGUNGARRI BATEKIN. INOIZ EZ JARRI ZUZENEAN PAZIENTEAREN GAINEAN.',
       'Ez aldatu muntaia eta ez erabili adierazitakoaz bestelako moduan.'
     ]
   },
   {
     id: 'neurosign-v4',
     itemNumber: 6,
-    name: 'Monitor de Nervio Intraoperatorio NEUROSIGN V4',
-    nameEu: 'NEUROSIGN V4 Barne-Ebakuntzako Nerbio Monitorea',
-    originalPhoto: 'assets/q2_orl_actualizada/obj_36.jpg',
-    badge: 'Monitorización Neuromuscular',
+    name: 'Monitor de Nervio Facial Intraoperatorio NEUROSIGN V4',
+    nameEu: 'NEUROSIGN V4 Barne-Ebakuntzako Aurpegiko Nerbio Monitorea',
+    originalPhoto: 'assets/q2_orl_v3/obj_36.jpg',
+    badge: 'Estimulador Facial · M4 Otología',
     location: 'Quirófano 2 (ORL)',
-    transferM4: 'Sí',
+    transferM4: 'Sí, en esas cirugías',
+    transferM4Detail: 'Sí en implante coclear, mastoidectomía y timpanoplastia (Foto 2.6)',
     mainFunction:
-      'Sistema de monitorización utilizado en determinados procedimientos para registrar respuestas neuromusculares (nervio facial VII y nervio laríngeo recurrente).',
+      'Sistema de monitorización utilizado en determinados procedimientos para registrar respuestas neuromusculares (estimulador facial en cirugía otológica y cervical).',
     mainFunctionEu:
-      'Prozedura jakin batzuetan erantzun neuromuskularrak erregistratzeko monitorizazio-sistema.',
+      'Prozedura jakin batzuetan erantzun neuromuskularrak erregistratzeko monitorizazio-sistema (aurpegiko estimulatzailea).',
     orlApplications: [
-      'Parotidectomías (preservación del nervio facial VII).',
-      'Timpanoplastias y mastoidectomías complejas.',
-      'Cirugía cervical / tiroides (monitorización de nervios motores).'
+      'Implante coclear, mastoidectomía y timpanoplastia (incluyendo traslados al Quirófano Maternal M4).',
+      'Parotidectomías y cirugía cervical con preservación del nervio facial (VII).'
     ],
     orlApplicationsEu: [
-      'Parotidektomiak (aurpegiko VII. nerbioa babestea).',
-      'Timpanoplastia eta mastoidektomia konplexuak.',
-      'Lepoko eta tiroideko kirurgiak.'
+      'Inplante koklearra, mastoidektomia eta timpanoplastia (M4ra lekualdatzeak barne).',
+      'Parotidektomiak eta aurpegiko nerbioaren kirurgia.'
     ],
     celadorDuties: [
-      'Conocer su ubicación y colaborar en el traslado cuidadoso al quirófano o a Maternal (M4) cuando esté programado.',
+      'Conocer su ubicación y colaborar en el traslado al quirófano o a Maternal (M4) en cirugías de implante coclear, mastoidectomía y timpanoplastia.',
       'Situar el monitor en zona visible para el equipo quirúrgico sin invadir el corredor estéril.',
       'Evitar tensiones o atrapamientos con los cables de los electrodos durante los movimientos de la mesa.'
     ],
     celadorDutiesEu: [
-      'Bere kokapena ezagutu eta ebakigelara edo M4ra garraiatzen lagundu.',
-      'Ekipo kirurgikoarentzat ikusgai dagoen tokian jarri pasabide esterila oztopatu gabe.',
+      'Bere kokapena ezagutu eta ebakigelara edo M4ra garraiatzen lagundu inplante koklear, mastoidektomia eta timpanoplastietan.',
       'Elektrodoen kableetan tirakadak saihestu.'
     ],
     precautionsAndWarnings: [
       'No manipular electrodos, parámetros ni conexiones clínicas.',
-      'Comunicar cualquier incidente o desconexión accidental de inmediato al equipo de Enfermería o Cirugía.'
+      'Comunicar cualquier incidente o desconexión accidental de inmediato al personal responsable.'
     ],
     precautionsAndWarningsEu: [
       'Ez manipulatu elektrodoak, parametroak edo konexio klinikoak.',
-      'Edozein deskonexio edo gertakari berehala jakinarazi.'
+      'Edozein deskonexio berehala jakinarazi.'
     ]
   },
   {
     id: 'silla-trabajo-pedales',
     itemNumber: 7,
-    name: 'Silla de Trabajo Regulable con Ruedas y Pedales',
-    nameEu: 'Gurpildun eta Pedaldun Lan Eserleku Erregulagarria',
-    originalPhoto: 'assets/q2_orl_actualizada/obj_37.jpg',
-    badge: 'Ergonomía Microcirugía · Enchufe Almacén',
-    location: 'Quirófano 2 / Almacén',
-    transferM4: 'No',
+    name: 'Silla de Trabajo Regulable con Ruedas y Pedales Enchufable (Almacén 3)',
+    nameEu: 'Gurpildun eta Pedaldun Lan Eserleku Erregulagarri Entxufagarria (3. Biltegia)',
+    originalPhoto: 'assets/q2_orl_v3/obj_49.jpg',
+    badge: 'Almacén 3 · Enchufar / Desenchufar',
+    location: 'Almacén 3 / Quirófano 2',
+    transferM4: 'A criterio del cirujano',
+    transferM4Detail: 'A criterio del cirujano (Foto 2.7)',
     mainFunction:
-      'Silla regulable mediante ruedas y pedales utilizada por el personal quirúrgico durante determinados procedimientos (especialmente en microcirugía y cirugías de la Drª Uzcanga).',
+      'Silla regulable utilizada por el personal durante determinados procedimientos (microcirugía y cirugías de la Drª Uzcanga). Ubicada habitualmente en Almacén 3.',
     mainFunctionEu:
-      'Prozedura jakinetan langileek erabiltzen duten gurpildun eta pedaldun lan-aulki erregulagarria.',
+      'Prozedura jakinetan langileek erabiltzen duten lan-aulki erregulagarria (3. biltegian gordeta).',
     orlApplications: [
       'Microcirugía otológica y laríngea prolongada.',
-      'Requerida sistemáticamente junto con «Cuernos» en intervenciones de la Drª Uzcanga.'
+      'Requerida junto con «Cuernos» en intervenciones de la Drª Uzcanga.',
+      'Traslado al M4 a criterio del cirujano (Foto 2.7).'
     ],
     orlApplicationsEu: [
       'Belarriko eta laringeko mikrokirurgia luzea.',
       'Uzcanga doktorearen ebakuntzetan beharrezkoa.'
     ],
     celadorDuties: [
-      'INSTRUCCIÓN DE CARGA OBLIGATORIA: Al sacarla del almacén para utilizarla, DESENCHUFARLA.',
-      'Acercarla a la cabecera / puesto quirúrgico indicado y verificar la estabilidad.',
-      'Dejar el cable recogido y situado de forma que no genere tropiezos ni atrapamientos con las ruedas.',
-      'Al devolverla al almacén tras su uso y limpieza, VOLVER A ENCHUFARLA para mantener su carga.'
+      'INSTRUCCIÓN DE CARGA OBLIGATORIA: Al sacarla del almacén (Almacén 3) para utilizarla, DESENCHUFARLA.',
+      'Acercarla al puesto quirúrgico indicado y verificar la estabilidad.',
+      'Dejar el cable recogido y situado de forma que no genere tropiezos.',
+      'Al devolverla al almacén tras su uso, VOLVER A ENCHUFARLA.'
     ],
     celadorDutiesEu: [
-      'KARGA JARRAIBIDEA: Biltegitik ateratzean erabiltzeko, DESENTXUFATU.',
-      'Adierazitako lanpostura hurbildu eta kablea bildu behaztoparik ez sortzeko.',
-      'Biltegira itzultzean, BERRIRO ENTXUFATU kargatzen uzteko.'
+      'KARGA JARRAIBIDEA: Biltegitik (3. biltegia) ateratzean erabiltzeko, DESENTXUFATU.',
+      'Lanpostura hurbildu eta kablea bildu behaztoparik ez sortzeko.',
+      'Biltegira itzultzean, BERRIRO ENTXUFATU.'
     ],
     precautionsAndWarnings: [
       '¡REGLA ESENCIAL!: Al sacarla del almacén -> DESENCHUFARLA. Al devolverla al almacén -> VOLVER A ENCHUFARLA.',
-      'Dejar el cable recogido de modo que no genere tropiezos al personal ni sea pisado por carros.'
+      'Dejar el cable recogido y situado de forma que no genere tropiezos.'
     ],
     precautionsAndWarningsEu: [
       'FUNTSEZKO ARAUA!: Biltegitik ateratzean -> DESENTXUFATU. Biltegira itzultzean -> BERRIRO ENTXUFATU.',
@@ -382,29 +410,30 @@ export const ORL_EQUIPMENT_LIST: OrlEquipmentItem[] = [
   {
     id: 'laser-deka-smartxide',
     itemNumber: 8,
-    name: 'Láser DEKA SmartXide² (CO₂) y Maletín «LÁSER»',
-    nameEu: 'DEKA SmartXide² (CO₂) Laserra eta «LÁSER» Maletatxoa',
-    originalPhoto: 'assets/q2_orl_actualizada/obj_45.jpg',
-    badge: 'Láser CO₂ vs Láser BLUE',
+    name: 'Láser CO₂ DEKA SmartXide² y Maletín «LÁSER»',
+    nameEu: 'DEKA SmartXide² CO₂ Laserra eta «LÁSER» Maletatxoa',
+    originalPhoto: 'assets/q2_orl_v3/obj_50.jpg',
+    badge: 'Láser CO₂ vs Láser BLUE (Consulta)',
     location: 'Quirófano 2 / Almacén técnico',
-    transferM4: 'Sí',
+    transferM4: 'No',
+    transferM4Detail: 'No se traslada a M4',
     mainFunction:
-      'Plataforma láser CO₂ DEKA SmartXide² para determinados procedimientos quirúrgicos de ORL. Debe distinguirse del LÁSER BLUE, un equipo pequeño que llevan los propios otorrinolaringólogos desde la consulta.',
+      'Plataforma láser CO₂ DEKA SmartXide² para determinados procedimientos quirúrgicos de ORL. Debe distinguirse del láser BLUE, un equipo pequeño que llevan los propios otorrinolaringólogos desde la consulta de procedimientos de ORL.',
     mainFunctionEu:
       'ORLko prozedura kirurgikoetarako DEKA SmartXide² CO₂ laser plataforma. Kontsultatik otorrinoek ekartzen duten LÁSER BLUE txikitik bereizi behar da.',
     orlApplications: [
       'Microcirugía laríngea con láser CO₂ (cordectomías, lesiones glóticas, estenosis).',
-      'Diferenciación clave en programación: si figura «LÁSER BLUE», NO acercar este láser CO₂ del quirófano.'
+      'Diferenciación clave: si en la programación figura «LÁSER BLUE», NO acercar el láser CO₂ del quirófano (se encuentra en la consulta de procedimientos de ORL).'
     ],
     orlApplicationsEu: [
       'CO₂ laserrarekin egindako laringeko mikrokirurgia.',
-      'Programazioan «LÁSER BLUE» agertzen bada, EZ hurbildu CO₂ laser hau ebakigelara.'
+      'Programazioan «LÁSER BLUE» agertzen bada, EZ hurbildu CO₂ laserra (ORL kontsultan dago).'
     ],
     celadorDuties: [
-      'Verificar previamente la programación quirúrgica: si figura «LÁSER BLUE», NO acercar el láser CO₂ DEKA del quirófano.',
-      'Trasladar SIEMPRE el láser CO₂ DEKA junto con el maletín metálico identificado con la inscripción «LÁSER».',
-      'Comprobar que torre y maletín permanecen juntos tanto en el traslado (Q2 o Maternal M4) como en el almacenamiento.',
-      'Avanzar despacio protegiendo el brazo articulado y respetar la señalización de seguridad láser.'
+      'Verificar la programación quirúrgica: si figura «LÁSER BLUE», NO acercar el láser CO₂ del quirófano (está en la consulta de procedimientos de ORL).',
+      'Trasladar el láser CO₂ DEKA SIEMPRE junto con el maletín metálico identificado con la inscripción «LÁSER».',
+      'Comprobar que torre y maletín permanecen juntos tanto en el traslado como en el almacenamiento.',
+      'Avanzar despacio protegiendo el brazo articulado y respetar las normas de seguridad láser.'
     ],
     celadorDutiesEu: [
       'Programazioa egiaztatu: «LÁSER BLUE» bada, EZ hurbildu CO₂ laserra.',
@@ -412,7 +441,7 @@ export const ORL_EQUIPMENT_LIST: OrlEquipmentItem[] = [
       'Dorrea eta maleta elkarrekin mantentzen direla ziurtatu bai garraioan bai biltegian.'
     ],
     precautionsAndWarnings: [
-      'Si en la programación figura «LÁSER BLUE», NO acercar el láser CO₂ del quirófano (el BLUE lo traen los propios otorrinos desde consulta).',
+      'Si en la programación figura «LÁSER BLUE», no acercar el láser CO₂ del quirófano, ya que se encuentra en la consulta de procedimientos de ORL.',
       'Respetar las normas de seguridad específicas del láser. No activar ni manipular el equipo.',
       'Nunca separar la torre del maletín metálico «LÁSER».'
     ],
@@ -425,36 +454,130 @@ export const ORL_EQUIPMENT_LIST: OrlEquipmentItem[] = [
   {
     id: 'exoscopio-orbeye',
     itemNumber: 9,
-    name: 'Exoscopio (Incorporación Pendiente)',
-    nameEu: 'Exoskopioa (Txertatzeke)',
-    originalPhoto: 'assets/q2_orl_actualizada/obj_46.jpg',
-    badge: 'Incorporación Pendiente · 2 Pantallas',
-    location: 'Pendiente de recepción en HUN',
-    transferM4: '-',
+    name: 'Exoscopio con Pantallas',
+    nameEu: 'Pantailetako Exoskopioa',
+    originalPhoto: 'assets/q2_orl_v3/obj_53.jpg',
+    secondaryPhoto: 'assets/q2_orl_v3/obj_54.jpg',
+    secondaryPhotoLabel: 'Monitor Exoscopio SONY',
+    secondaryPhotoCaption:
+      'Segunda unidad móvil del sistema de Exoscopio: carro con pantalla SONY de gran formato y cableado de conexión.',
+    secondaryPhotoCaptionEu:
+      'Exoskopio sistemaren bigarren unitate mugikorra: SONY pantaila handiko orga eta kableatua.',
+    badge: '2 Unidades Móviles · Pantallas',
+    location: 'Pendiente de protocolo definitivo en HUN',
+    transferM4: 'A criterio del cirujano',
+    transferM4Detail: 'A criterio del cirujano (Foto 2.9)',
     isPending: true,
     mainFunction:
-      'Equipo de grandes dimensiones con dos pantallas (sistema ORBEYE) de próxima incorporación en el HUN para visualización quirúrgica de alta definición.',
+      'Equipo de grandes dimensiones con dos pantallas (cuerpo principal con brazo articulado óptico + carro móvil con pantalla de alta definición).',
     mainFunctionEu:
-      'Tamaina handiko ekipoa bi pantailarekin (ORBEYE sistema), NUOn laster jasoko dena.',
+      'Bi pantailako tamaina handiko ekipoa (beso artikulatu optikoko gorputz nagusia + bereizmen handiko pantailako orga).',
     orlApplications: [
-      'Visualización exoscópica en procedimientos microquirúrgicos de cabeza, cuello y oído.',
-      'Incorporación pendiente de recepción física en el Hospital Universitario de Navarra.'
+      'Visualización exoscópica de alta definición en procedimientos microquirúrgicos de ORL.',
+      'Traslado al Quirófano Maternal (M4) a criterio del cirujano (Foto 2.9).'
     ],
     orlApplicationsEu: [
-      'Buru, lepo eta belarriko mikrokirurgiarako bistaratze exoskopikoa.',
-      'Nafarroako Unibertsitate Ospitalean jasotzeko zain.'
+      'Bereizmen handiko bistaratze exoskopikoa ORL mikrokirurgian.',
+      'Maternalera (M4) lekualdatzea zirujauaren irizpidearen arabera.'
     ],
     celadorDuties: [
-      'Una vez recibido en el HUN, se acordará su ubicación definitiva y el protocolo logístico de traslado y almacenamiento.'
+      'Una vez recibido completamente en el HUN, se acordará su ubicación definitiva y protocolo logístico.',
+      'Movilizar tanto el brazo óptico principal como el carro monitor manteniendo el cableado recogido y asegurado.'
     ],
     celadorDutiesEu: [
-      'NUOn jaso ondoren, bere kokapena eta protokolo logistikoa adostuko dira.'
+      'NUOn erabat jaso ondoren, bere kokapena eta protokolo logistikoa adostuko dira.',
+      'Beso optiko nagusia zein monitore-orga kableak bilduta mugitu.'
     ],
     precautionsAndWarnings: [
-      'Equipo de grandes dimensiones con dos pantallas: pendiente de definir protocolo logístico definitivo en el HUN tras su recepción.'
+      'Equipo de grandes dimensiones con dos pantallas: pendiente de definir protocolo logístico definitivo tras recepción en el HUN.',
+      'Vigilar puertas, pasos estrechos y pantallas de gran formato durante su desplazamiento.'
     ],
     precautionsAndWarningsEu: [
-      'Bi pantailako tamaina handiko ekipoa: jaso ondoren zehaztuko da protokolo logistikoa.'
+      'Bi pantailako tamaina handiko ekipoa: protokolo logistiko behin betikoa definitzeke NUOn.'
+    ]
+  },
+  {
+    id: 'carro-suturas-q2',
+    itemNumber: 10,
+    name: 'Carro de Suturas del Q2',
+    nameEu: 'Q2ko Suturen Orga',
+    originalPhoto: 'assets/q2_orl_v3/obj_55.jpg',
+    badge: 'Situado dentro del Q2 · Traslado M4',
+    location: 'Situado dentro del Quirófano 2 (ORL)',
+    transferM4: 'Sí, cuando esté previsto',
+    transferM4Detail: 'Sí, cuando esté previsto (Foto 2.10)',
+    mainFunction:
+      'Carro metálico de rejilla con suturas específicas de Otorrinolaringología y material de consumo asociado (identificado con cartel «Q2 - CENTRAL - ORL»).',
+    mainFunctionEu:
+      'ORLko sutura espezifikoak dituen metalezko sare-orga («Q2 - CENTRAL - ORL» kartelarekin identifikatua).',
+    orlApplications: [
+      'Suministro directo de suturas de ORL (incluyendo suturas de implante coclear y cabeza/cuello) durante la cirugía en Q2.',
+      'Traslado al Quirófano Maternal (M4) cuando esté previsto en la programación quirúrgica (Foto 2.10).'
+    ],
+    orlApplicationsEu: [
+      'ORLko suturen hornidura zuzena Q2ko ebakuntzetan.',
+      'Maternal Ebakigelara (M4) lekualdatzea programazioan aurreikusita dagoenean.'
+    ],
+    celadorDuties: [
+      'Localizarlo en su emplazamiento habitual dentro del Quirófano 2.',
+      'Cuando esté previsto para una intervención de ORL en Maternal (M4), trasladar el carro completo según programación.',
+      'Al finalizar, confirmar con Enfermería y devolverlo a su ubicación dentro del Q2 evitando la caída de cajas o cestas.'
+    ],
+    celadorDutiesEu: [
+      '2. Ebakigelaren barruan ohiko kokapenean aurkitu.',
+      'M4rako aurreikusita dagoenean, orga osoa programazioaren arabera garraiatu.',
+      'Amaitzean Q2 barruko ohiko lekura itzuli kaxak eror ez daitezen.'
+    ],
+    precautionsAndWarnings: [
+      'Trasladar a velocidad moderada asegurando que las cajas de suturas y cestas superiores no sobresalgan ni se caigan.',
+      'No retirar ni reorganizar material estéril o suturas sin indicación de Enfermería.'
+    ],
+    precautionsAndWarningsEu: [
+      'Abiadura neurritsuan mugitu sutura-kaxak ez erortzeko.',
+      'Ez kendu material esterilik Erizaintzaren agindurik gabe.'
+    ]
+  },
+  {
+    id: 'laser-diodo-deka',
+    itemNumber: 11,
+    name: 'Láser Quirúrgico de Diodo + Pedal',
+    nameEu: 'Diodo Laser Kirurgikoa + Pedala',
+    originalPhoto: 'assets/q2_orl_v3/obj_63.jpg',
+    badge: 'Estapedectomía · M4',
+    location: 'Quirófano 2 (ORL · Mesa auxiliar DEKA)',
+    transferM4: 'Sí, en estapedectomía',
+    transferM4Detail: 'Sí, en estapedectomía (Foto 2.11)',
+    mainFunction:
+      'Equipo portátil de láser de diodo (DEKA) con su pedal destinado a procedimientos quirúrgicos que requieren una actuación muy precisa sobre los tejidos.',
+    mainFunctionEu:
+      'Ehunetan jarduketa oso zehatza behar duten prozeduretarako DEKA diodo laser eramangarria eta bere pedala.',
+    orlApplications: [
+      'Cortar tejidos con precisión.',
+      'Coagular pequeños vasos sanguíneos, ayudando a controlar el sangrado.',
+      'Vaporizar o tratar determinados tejidos.',
+      'Realizar intervenciones en zonas donde interesa limitar el daño térmico a los tejidos próximos (especialmente indicado para estapedectomía, incluyendo traslado a Maternal M4).'
+    ],
+    orlApplicationsEu: [
+      'Ehunak zehaztasunez ebakitzea eta odol-hodi txikiak koagulatzea.',
+      'Ehunak lurruntzea kalte termikoa mugatuz (bereziki estapedektomietan eta M4 lekualdatzeetan).'
+    ],
+    celadorDuties: [
+      'Comprobar que el equipo y su pedal acompañan al conjunto en el traslado (tanto en Q2 como en estapedectomías programadas en Maternal M4).',
+      'Situar la mesa auxiliar con el láser en la zona indicada por el equipo quirúrgico y acercar el pedal al cirujano sin cruzar cables por zonas de paso.',
+      'Verificar el retorno completo del equipo y pedal al finalizar la intervención.'
+    ],
+    celadorDutiesEu: [
+      'Ekipoa eta bere pedala batera mugitzen direla egiaztatu Q2n zein M4ko estapedektomietan.',
+      'Pedala zirujauari hurbildu kableak pasabidetik kanpo utziz.'
+    ],
+    precautionsAndWarnings: [
+      'No activar ni manipular controles, llave ni parámetros del láser.',
+      'Respetar estrictamente las indicaciones y medidas de seguridad óptica/láser durante la cirugía.',
+      'Comprobar que el pedal y los cables quedan protegidos frente a golpes o aplastamiento con ruedas.'
+    ],
+    precautionsAndWarningsEu: [
+      'Ez aktibatu eta ez manipulatu laserraren aginteak edo giltza.',
+      'Segurtasun-neurri guztiak errespetatu.'
     ]
   }
 ];
@@ -480,7 +603,7 @@ export const ORL_CIRCUIT_AND_LAYOUT = {
     },
     {
       num: 4,
-      title: 'Requerimiento Específico por Cirujano (Criterio Drª Uzcanga)',
+      title: 'Requerimiento Específico por Cirujano (a criterio de cada cirujano)',
       desc: 'Instalar y ajustar el accesorio denominado «Cuernos» en la mesa quirúrgica de ORL siempre que la intervención sea realizada por la Drª Uzcanga, con independencia de la técnica concreta. Acercar la silla de trabajo regulable (acordarse de desenchufarla del almacén y de volver a enchufarla al guardarla de nuevo).',
       highlight: true
     }
@@ -520,45 +643,28 @@ export const ORL_POSITIONS_DATA = {
     'El posicionamiento anatómico busca maximizar la exposición del campo en cavidades anatómicas reducidas (oído, fosa nasal, laringe), previniendo lesiones neurológicas o úlceras por presión.',
   positions: [
     {
-      id: 'amigdalotomia',
-      title: '1. Amigdalotomía',
-      points: [
-        'Decúbito supino con ligera inclinación en Trendelenburg.',
-        'Cabeza en hiperextensión controlada, alineada y ajustada en el límite superior de la mesa.',
-        'Braceros laterales a la altura del tórax y sujeciones de muñeca acolchadas.'
-      ]
-    },
-    {
       id: 'microcirugia-laringea',
-      title: '2. Microcirugía Laríngea',
+      title: '1. Microcirugía Laríngea',
       points: [
         'Decúbito supino horizontal.',
-        'Extensión cervical pronunciada. Colocar un pile (rodete firme de sábanas verdes) en la zona subescapular/hombros para elevar el tórax y permitir deflexión de la cabeza.',
-        'Braceros regulados con fijadores radiales y sujeciones acolchadas.'
+        'Extensión cervical pronunciada. Colocar un pile (rodete firme de sábanas debajo de la cabeza) para deflexión de la cabeza.',
+        'Brazos metidos (cazados) sin braceros y sujeciones acolchadas.'
       ]
     },
     {
-      id: 'timpanoplastia',
-      title: '3. Timpanoplastia',
+      id: 'cirugia-abierta-laringe',
+      title: '2. Cirugía Abierta de Laringe (Laringectomía total, quiste tirogloso, adenectomía…)',
       points: [
-        'Decúbito supino en Antitrendelenburg (Trendelenburg invertido) para favorecer retorno venoso y reducir sangrado capilar.',
-        'Lateralización de la cabeza hacia el lado contralateral a la lesión auditiva.',
-        'Braceros con mordazas radiales y cinchas de seguridad.'
-      ]
-    },
-    {
-      id: 'roser-proetz',
-      title: '4. Posición Roser / Proetz',
-      points: [
-        'Decúbito supino horizontal.',
-        'Desplazamiento longitudinal del paciente hacia la cabecera hasta que la cabeza sobrepase el plano superior del tablero, en hiperextensión suspendida.'
+        'Maniobra crítica de seguridad: Durante todo el deslizamiento, el equipo debe sostener y acunar manualmente el occipucio/cabeza del paciente, manteniendo el control cervical hasta la colocación de la posición específica o toma de control por Anestesiología/Cirugía.',
+        'Brazos metidos dentro de la mesa quirúrgica (cazados y sin braceros).',
+        'Hiperextensión cervical. Se debe colocar el rodillo debajo de los omóplatos.'
       ],
       criticalAlert:
-        'Maniobra crítica de seguridad: Durante todo el deslizamiento, el celador debe sostener y acunar manualmente el occipucio/cabeza del paciente, manteniendo el control cervical hasta la colocación del cabezal específico o toma de control por Anestesiología/Cirugía.'
+        '* Es importante que el rodillo no se coloque encima del espacio que hay entre los dos acolchados negros de la mesa de cirugía, ya que eso provocaría la inestabilidad del rodillo.'
     }
   ] as OrlPositionGuide[],
   generalAccessoriesNote:
-    'Accesorios habituales: Fijadores radiales, sujeciones de muñeca, arco de anestesia (e incorporar «Cuernos» si opera la Drª Uzcanga).',
+    'Fijadores radiales, sujeciones de muñeca, arco de anestesia (e incorporar «Cuernos» si el cirujano lo solicita).',
   specialAccessories: [
     {
       id: 'touss',
@@ -578,26 +684,28 @@ export const ORL_POSITIONS_DATA = {
   ],
   images: [
     {
-      src: 'assets/q2_orl_actualizada/obj_51.jpg',
-      title: 'Infografía: Amigdalotomía y Microcirugía Laríngea',
-      caption: 'Comparativa visual de decúbito supino, soporte bajo hombros (pile) y objetivo anatómico.'
+      src: 'assets/q2_orl_v3/obj_66.jpg',
+      secondarySrc: 'assets/q2_orl_v3/obj_67.jpg',
+      badgeLabel: 'POSICIÓN MICROCIRUGÍA LARÍNGEA Y LÁSER CO₂',
+      title: 'Posición Microcirugía Laríngea y Láser CO₂',
+      caption:
+        'Decúbito supino horizontal con pile bajo la cabeza, mesa soporte para abrebocas sobre almohadillado y brazos metidos (cazados) sin braceros.'
     },
     {
-      src: 'assets/q2_orl_actualizada/obj_54.jpg',
-      title: 'Infografía: Timpanoplastia y Posición Roser / Proetz',
-      caption: 'Lateralización cefálica en oído medio e inclinación cefálica posterior para cavidades nasales y rinofaringe.'
+      src: 'assets/q2_orl_v3/obj_89.jpg',
+      badgeLabel: 'POSICIÓN CIRUGÍA ABIERTA DE LARINGE',
+      title: 'Posición Cirugía Abierta de Laringe',
+      caption:
+        'Hiperextensión cervical con rodillo debajo de los omóplatos. NO colocar el rodillo encima del espacio entre los dos acolchados negros de la mesa.'
     },
     {
-      src: 'assets/q2_orl_actualizada/obj_55.jpg',
+      src: 'assets/q2_orl_v3/obj_102.jpg',
+      badgeLabel: 'TOUSS · BAHA/PONTO · SNIFFING',
       title: 'Infografía: TOUSS, BAHA / PONTO y Posición Sniffing',
-      caption: 'Alineación conducto auditivo–esternón en Sniffing, acceso transoral en TOUSS y apoyo sin compresión retroauricular en BAHA / PONTO.'
-    },
-    {
-      src: 'assets/q2_orl_actualizada/obj_58.jpg',
-      title: 'Fotografía real en quirófano: Posición de Sniffing (Olfateo)',
-      caption: 'Elevación controlada del occipucio y sujeción coordinada en quirófano de ORL.'
+      caption:
+        'Alineación conducto auditivo–esternón en Sniffing, acceso transoral en TOUSS y apoyo sin compresión retroauricular en BAHA / PONTO.'
     }
-  ]
+  ] as OrlPositionImage[]
 };
 
 export const ORL_CUERNOS_TRANSFER = {
@@ -615,19 +723,19 @@ export const ORL_CUERNOS_TRANSFER = {
   ],
   photos: [
     {
-      src: 'assets/q2_orl_actualizada/obj_61.jpg',
-      title: 'Accesorio «Cuernos» y prolongador dorsal',
-      caption: 'Conjunto del prolongador dorsal con anclajes y cabezal de «Cuernos» antes de su acoplamiento a la mesa.'
-    },
-    {
-      src: 'assets/q2_orl_actualizada/obj_62.jpg',
+      src: 'assets/q2_orl_v3/obj_105.jpg',
       title: 'Vista frontal de la mesa con el accesorio «Cuernos» montado',
-      caption: 'Cabezal de «Cuernos» ya encajado y bloqueado en el extremo cefálico de la mesa quirúrgica.'
+      caption: 'Conjunto del prolongador dorsal con anclajes y cabezal de «Cuernos» bloqueado en la mesa.'
     },
     {
-      src: 'assets/q2_orl_actualizada/obj_63.jpg',
+      src: 'assets/q2_orl_v3/obj_106.jpg',
+      title: 'Vista superior/frontal del acoplamiento en cabecera',
+      caption: 'Cabezal de «Cuernos» encajado en el extremo cefálico de la mesa quirúrgica sin holguras.'
+    },
+    {
+      src: 'assets/q2_orl_v3/obj_107.jpg',
       title: 'Vista lateral del prolongador dorsal y puntos de unión a la mesa',
-      caption: 'Detalle de los raíl-anclajes laterales, bloqueos azules y acoplamiento firme sin holguras.'
+      caption: 'Detalle de los raíl-anclajes laterales, bloqueos azules y unión firme al tablero.'
     }
   ]
 };
@@ -636,21 +744,20 @@ export const ORL_MATERNAL_TRANSFER = {
   titleEs: '6. Traslado de Material de ORL al Quirófano Maternal (M4)',
   titleEu: '6. ORL Materiala Maternal Ebakigelara (M4) Eramatea',
   introEs:
-    'Revisar la programación quirúrgica antes de preparar el material para determinar la movilización requerida.',
+    'Revisar la programación quirúrgica antes de preparar el material. El listado siguiente es orientativo: no todo el material se traslada en todas las intervenciones. Confirmar con Enfermería de ORL las necesidades concretas de cada cirugía.',
   itemsToTransfer: [
-    'Microscopio quirúrgico ZEISS (siempre entre 2 personas y con brazo superior plegado conectado a corriente).',
-    'Láser CO₂ DEKA y su maleta metálica identificada con la inscripción «LÁSER».',
-    'Carro de Otorrinolaringología con el material de Enfermería.',
-    'Torre de ORL (KARL STORZ).',
-    'Peso (situado en la parte superior de la Torre de ORL).'
+    'Carro de suturas de Quirófano 2: trasladar cuando esté previsto para la intervención (Foto 2.10).',
+    'Estimulador facial (Monitor NEUROSIGN V4): trasladar en cirugías de implante coclear, mastoidectomía y timpanoplastia (Foto 2.6).',
+    'Láser díodo: trasladar para las intervenciones de estapedectomía (Foto 2.11).',
+    'Cestillos específicos de ORL: revisar la programación quirúrgica para identificar cuáles se necesitan.'
   ],
-  excludedNote:
-    'Nota importante: La consola MEDTRONIC IPC NO se traslada al Quirófano Maternal por disponer ya de otra en el M4.',
+  nursingNote:
+    'Cajas de instrumental y material fungible necesario: los prepara y traslada Enfermería. Organización del traslado: el celador movilizará el aparataje y los elementos indicados en la programación; las cajas de instrumental y el material fungible necesario los lleva Enfermería.',
   verificationSteps: [
     'Confirmar con Enfermería de ORL el material exacto requerido.',
-    'Verificar que los equipos se trasladan con todos sus accesorios (maletín «LÁSER», peso superior en torre, etc.).',
+    'Verificar que los equipos se trasladan con todos sus accesorios.',
     'Coordinar la entrega y ubicación en la zona maternal.',
-    'Al finalizar la intervención, verificar el retorno completo del material al Quirófano 2.'
+    'Al finalizar la intervención, verificar el retorno del material al Quirófano 2.'
   ]
 };
 
@@ -659,13 +766,14 @@ export const ORL_SUMMARY_TABLE: OrlSummaryTableRow[] = [
     id: 'sum-storz',
     equipmentName: 'Torre de vídeo-endoscopia KARL STORZ',
     functionDesc:
-      'Carro con monitor y módulos de vídeo-endoscopia para visualización de imágenes durante exploraciones y procedimientos de ORL. Incluye una pieza metálica / bandeja superior de apoyo (peso/contrapeso del brazo del abrebocas).',
+      'Carro con monitor y módulos de vídeo-endoscopia para visualización de imágenes durante exploraciones y procedimientos de ORL. Incluye una pieza metálica / bandeja superior de apoyo.',
     transferAndFoldingProtocol:
-      'Trasladar con cuidado, comprobando que los elementos estén colocados de forma estable. Evitar tirones, atrapamientos o tensiones en cables y conexiones. Devolver el conjunto a su ubicación habitual manteniendo el peso asociado a la torre de ORL.',
+      'Trasladar con cuidado, comprobando que los elementos estén colocados de forma estable. Evitar tirones, atrapamientos o tensiones en cables y conexiones. Devolver el conjunto a su ubicación habitual, reconociendo su ubicación y manteniéndolo asociado al conjunto de la torre de ORL.',
     handlingPrecautions:
-      'No desconectar, reconectar ni modificar configuraciones técnicas por iniciativa propia. No modificar el montaje ni utilizar la pieza metálica/bandeja superior de forma distinta a la indicada. No colocar la pieza metálica directamente sobre el paciente.',
+      'No desconectar, reconectar ni modificar configuraciones técnicas por iniciativa propia. No modificar el montaje ni utilizar la pieza metálica/bandeja superior de forma distinta a la indicada por el personal responsable. No colocar la pieza metálica directamente sobre el paciente.',
     associatedAccessories: 'Accesorios indicados por Enfermería y pieza metálica / bandeja superior de apoyo.',
-    transferM4: 'Sí'
+    transferM4: 'No',
+    transferM4Tone: 'no'
   },
   {
     id: 'sum-zeiss',
@@ -673,23 +781,25 @@ export const ORL_SUMMARY_TABLE: OrlSummaryTableRow[] = [
     functionDesc:
       'Equipo óptico montado sobre soporte móvil, utilizado para proporcionar magnificación e iluminación del campo quirúrgico en procedimientos que requieren visión ampliada.',
     transferAndFoldingProtocol:
-      'Traslado siempre entre dos personas. Coordinar antes de iniciar. Antes de atravesar puertas, el brazo superior debe quedar completamente plegado en posición de transporte (panel de control conectado a la corriente). Comprobar brazo recogido, recoger cables, avanzar despacio vigilando puertas y esquinas.',
+      'Traslado siempre entre dos personas. Coordinar los movimientos antes de iniciar. Antes de atravesar puertas, el brazo superior debe quedar completamente plegado en la posición de transporte (se realiza mediante el panel de control conectado a la corriente). Comprobar visualmente que el brazo queda recogido y estable; recoger los cables. Avanzar despacio, vigilar el paso por puertas y esquinas y evitar golpes, tirones o movimientos bruscos.',
     handlingPrecautions:
       'No forzar manualmente articulaciones ni accionar controles cuya función no se conozca. Si el panel no responde o el brazo no se pliega, detener la maniobra y avisar a Enfermería / Electromedicina.',
-    associatedAccessories: 'No presente en la fuente (funda protectora y cables propios).',
-    transferM4: 'Sí'
+    associatedAccessories: 'No presente en la fuente',
+    transferM4: 'Sí (Foto 2.1)',
+    transferM4Tone: 'yes'
   },
   {
     id: 'sum-deka',
     equipmentName: 'Láser DEKA SmartXide²',
     functionDesc:
-      'Plataforma láser CO₂ DEKA SmartXide² para determinados procedimientos quirúrgicos de ORL. Se distingue del láser BLUE (equipo pequeño traído por los otorrinos desde consulta).',
+      'Plataforma láser CO₂ DEKA SmartXide² para determinados procedimientos quirúrgicos de ORL. Se distingue del láser BLUE.',
     transferAndFoldingProtocol:
       'Debe trasladarse junto con el maletín metálico identificado con la inscripción «LÁSER». Comprobar que torre y maletín permanecen juntos tanto en el traslado como en el almacenamiento.',
     handlingPrecautions:
       'Respetar las normas de seguridad específicas del láser. No activar ni manipular el equipo. Si en la programación figura «LÁSER BLUE», no acercar el láser CO₂ del quirófano.',
     associatedAccessories: 'Maletín metálico identificado con la inscripción «LÁSER».',
-    transferM4: 'Sí'
+    transferM4: 'No',
+    transferM4Tone: 'no'
   },
   {
     id: 'sum-medtronic',
@@ -701,26 +811,29 @@ export const ORL_SUMMARY_TABLE: OrlSummaryTableRow[] = [
     handlingPrecautions:
       'No manipular parámetros, conexiones clínicas ni configuraciones. Comunicar cualquier anomalía al personal responsable.',
     associatedAccessories: 'Distintos accesorios según la configuración clínica.',
-    transferM4: 'No'
+    transferM4: 'Sí (Foto 2.3)',
+    transferM4Tone: 'yes'
   },
   {
     id: 'sum-neurosign',
-    equipmentName: 'Monitor de nervio intraoperatorio NEUROSIGN V4',
+    equipmentName: 'Monitor de nervio facial intraoperatorio NEUROSIGN V4',
     functionDesc:
       'Sistema de monitorización utilizado en determinados procedimientos para registrar respuestas neuromusculares.',
     transferAndFoldingProtocol: 'Conocer su ubicación y colaborar en el traslado.',
     handlingPrecautions: 'No manipular electrodos, parámetros ni conexiones clínicas.',
     associatedAccessories: 'Electrodos.',
-    transferM4: 'Sí'
+    transferM4: 'Sí (Foto 2.6)',
+    transferM4Tone: 'yes'
   },
   {
     id: 'sum-exoscopio',
-    equipmentName: 'Exoscopio (incorporación pendiente)',
-    functionDesc: 'Equipo de grandes dimensiones con dos pantallas (incorporación pendiente en HUN).',
+    equipmentName: 'Exoscopio',
+    functionDesc: 'Equipo de grandes dimensiones con dos pantallas (incorporación pendiente).',
     transferAndFoldingProtocol: 'Una vez recibido en el HUN, se acordará su ubicación y protocolo logístico.',
-    handlingPrecautions: 'Pendiente de protocolo definitivo tras recepción en el HUN.',
+    handlingPrecautions: 'No presente en la fuente',
     associatedAccessories: 'Dos pantallas.',
-    transferM4: '-'
+    transferM4: 'A criterio del cirujano (Foto 2.9)',
+    transferM4Tone: 'conditional'
   },
   {
     id: 'sum-sillon',
@@ -730,17 +843,69 @@ export const ORL_SUMMARY_TABLE: OrlSummaryTableRow[] = [
     handlingPrecautions:
       'No modificar ajustes o posiciones clínicas sin indicación del personal sanitario. Comprobar que queda estable y correctamente ubicado.',
     associatedAccessories: 'Apoyos y elementos de regulación.',
-    transferM4: 'No'
+    transferM4: 'A criterio del cirujano (Foto 2.4)',
+    transferM4Tone: 'conditional'
   },
   {
     id: 'sum-silla-pedales',
-    equipmentName: 'Silla de trabajo regulable con ruedas y pedales',
+    equipmentName: 'Silla de trabajo regulable con ruedas y pedales enchufable',
     functionDesc: 'Silla regulable utilizada por el personal durante determinados procedimientos.',
     transferAndFoldingProtocol:
       'Al sacarla del almacén para utilizarla, desenchufarla. Al devolverla al almacén, volver a enchufarla. Dejar el cable recogido y situado de forma que no genere tropiezos.',
-    handlingPrecautions: 'No presente en la fuente (cumplir regla de desenchufar/enchufar y recoger cable).',
+    handlingPrecautions: 'No presente en la fuente',
     associatedAccessories: 'Ruedas, pedales y cable de enchufe.',
-    transferM4: 'No'
+    transferM4: 'A criterio del cirujano (Foto 2.7)',
+    transferM4Tone: 'conditional'
+  },
+  {
+    id: 'sum-carro-suturas',
+    equipmentName: 'Carro de suturas Q2',
+    functionDesc: 'Carro con suturas de ORL.',
+    transferAndFoldingProtocol: 'Trasladar según programación.',
+    handlingPrecautions: 'Evitar golpes o caída de material; no reorganizar suturas sin Enfermería.',
+    associatedAccessories: 'Material de suturas.',
+    transferM4: 'Sí, cuando esté previsto (Foto 2.10)',
+    transferM4Tone: 'yes'
+  },
+  {
+    id: 'sum-estimulador-facial',
+    equipmentName: 'Estimulador facial',
+    functionDesc: 'Equipo utilizado en determinadas cirugías ORL.',
+    transferAndFoldingProtocol: 'Implante coclear, mastoidectomía y timpanoplastia.',
+    handlingPrecautions: 'No manipular ajustes ni conexiones clínicas.',
+    associatedAccessories: 'Accesorios propios del equipo.',
+    transferM4: 'Sí, en esas cirugías (Foto 2.6)',
+    transferM4Tone: 'yes'
+  },
+  {
+    id: 'sum-laser-diodo',
+    equipmentName: 'Láser díodo',
+    functionDesc: 'Equipo láser utilizado en estapedectomía.',
+    transferAndFoldingProtocol: 'Trasladar para estapedectomía.',
+    handlingPrecautions: 'No activar ni manipular; respetar indicaciones de seguridad.',
+    associatedAccessories: 'El propio equipo y pedal.',
+    transferM4: 'Sí, en estapedectomía (Foto 2.11)',
+    transferM4Tone: 'yes'
+  },
+  {
+    id: 'sum-cestillos-orl',
+    equipmentName: 'Cestillos específicos ORL',
+    functionDesc: 'Cestillos de instrumental específicos.',
+    transferAndFoldingProtocol: 'Revisar programación para determinar cuáles se necesitan.',
+    handlingPrecautions: 'Confirmar selección con Enfermería.',
+    associatedAccessories: 'Fotografía pendiente.',
+    transferM4: 'Según cirugía',
+    transferM4Tone: 'conditional'
+  },
+  {
+    id: 'sum-cajas-enfermeria',
+    equipmentName: 'Cajas de instrumental y fungible',
+    functionDesc: 'Cajas y fungible necesario para la intervención.',
+    transferAndFoldingProtocol: 'Los prepara y traslada Enfermería.',
+    handlingPrecautions: 'Coordinar con Enfermería.',
+    associatedAccessories: 'Material de Enfermería.',
+    transferM4: 'Los lleva Enfermería',
+    transferM4Tone: 'nursing'
   }
 ];
 
@@ -757,20 +922,20 @@ export const ORL_GENERAL_RULES = {
       desc: 'Los cables de luz fría, líneas de aspiración, pedales y gases deben discurrir por un pasillo técnico delimitado y libre de paso. Las fibras ópticas de Karl Storz NO deben doblarse en ángulo agudo ni ser pisadas por ruedas.'
     },
     {
-      title: 'Silla de trabajo y protocolo de recarga',
+      title: 'Silla de trabajo y protocolo de recarga (Almacén 3)',
       desc: 'En la silla de trabajo regulable con ruedas y pedales: DESENCHUFAR al sacarla del almacén para utilizarla, recoger el cable para evitar tropiezos, y VOLVER A ENCHUFAR obligatoriamente al devolverla al almacén.'
     },
     {
       title: 'Láser DEKA vs Láser BLUE y maletín «LÁSER»',
-      desc: 'El Láser CO₂ DEKA SmartXide² viaja y se guarda SIEMPRE junto con su maletín metálico rotulado «LÁSER». Si en la programación figura «LÁSER BLUE», no acercar el láser CO₂ del quirófano.'
+      desc: 'El Láser CO₂ DEKA SmartXide² viaja y se guarda SIEMPRE junto con su maletín metálico rotulado «LÁSER». Si en la programación figura «LÁSER BLUE», no acercar el láser CO₂ del quirófano (está en la consulta de procedimientos de ORL).'
     },
     {
-      title: 'Peso metálico / pieza de apoyo en mesa',
-      desc: 'El peso metálico situado en la zona superior de la torre KARL STORZ sirve de contrapeso del brazo articulado del abrebocas. Se coloca encima de una mesa metálica situada sobre el pecho del paciente: NUNCA directamente sobre el paciente.'
+      title: 'Mesa soporte / peso para laringoscopio rígido y FK',
+      desc: 'El peso metálico situado en la zona superior de la torre KARL STORZ sirve de contrapeso del brazo articulado del abrebocas. Se coloca encima de una mesa metálica situada encima del pecho del paciente CON UN ALMOHADILLADO: NUNCA directamente sobre el paciente.'
     },
     {
       title: 'NOTA DE SEGURIDAD OBLIGATORIA EN MESA QUIRÚRGICA',
-      desc: 'Es obligatoria la consulta previa con la Enfermería de Anestesia antes de realizar cualquier cambio posicional, modificación en los segmentos de la mesa (cabeceros, «Cuernos», prolongador dorsal) o retirada de accesorios auxiliares (incluido el palo del gotero).'
+      desc: 'Es obligatoria la consulta previa con la Enfermería de Anestesia antes de realizar cualquier cambio posicional, modificación en los segmentos de la mesa (cabeceros, «Cuernos», prolongador dorsal, rodillo) o retirada de accesorios auxiliares (incluido el palo del gotero).'
     }
   ],
   rulesEu: [
@@ -792,7 +957,7 @@ export const ORL_GENERAL_RULES = {
     },
     {
       title: 'Pisu metalikoa mahai gainean',
-      desc: 'KARL STORZ dorrearen goiko pisu metalikoa pazientearen bularraren gaineko mahai metalikoan jartzen da, INOIZ EZ zuzenean pazientearen gainean.'
+      desc: 'KARL STORZ dorrearen goiko pisu metalikoa pazientearen bularraren gaineko mahai metalikoan jartzen da bigungarri batekin, INOIZ EZ zuzenean pazientearen gainean.'
     },
     {
       title: 'MAHAI KIRURGIKOAREN DERRIGORREZKO SEGURTASUN OHARRA',

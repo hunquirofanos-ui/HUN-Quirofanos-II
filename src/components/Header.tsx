@@ -111,9 +111,9 @@ export const Header: React.FC<HeaderProps> = ({
       id: 'q2', 
       label: t.navQ2, 
       shortLabel: 'Q2 · ORL',
-      sublabel: language === 'es' ? 'Microcirugía, CENS, M4 y 9 Equipos' : 'Belarriko Mikrokirurgia, CENS eta 9 Ekipo',
+      sublabel: language === 'es' ? 'Microcirugía, CENS, M4 y 11 Equipos' : 'Belarriko Mikrokirurgia, CENS eta 11 Ekipo',
       icon: Stethoscope,
-      badge: '9 Equipos'
+      badge: '11 Equipos'
     },
     { 
       id: 'q3_q4', 
