@@ -38,7 +38,7 @@ export const VideoTutorialsViewer: React.FC<VideoTutorialsViewerProps> = ({
   onNavigateToPositions,
   onNavigateToTrauma
 }) => {
-  const [selectedCategory, setSelectedCategory] = useState<'all' | 'trauma' | 'urologia' | 'mesa_trusystem' | 'transfer'>('all');
+  const [selectedCategory, setSelectedCategory] = useState<'all' | 'trauma' | 'urologia' | 'mesa_trusystem' | 'transfer' | 'q1_navegada'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeVideo, setActiveVideo] = useState<TableVideoItem>(() => {
     if (initialVideoId) {
@@ -160,7 +160,8 @@ export const VideoTutorialsViewer: React.FC<VideoTutorialsViewerProps> = ({
               { id: 'trauma', label: language === 'es' ? 'Traumatología (Q7-8)' : 'Traumatologia (Q7-8)', count: OPERATING_TABLE_VIDEOS.filter(v => v.category === 'trauma').length },
               { id: 'urologia', label: language === 'es' ? 'Urología & Perneras' : 'Urologia & Hanka-Eusk.', count: OPERATING_TABLE_VIDEOS.filter(v => v.category === 'urologia').length },
               { id: 'mesa_trusystem', label: language === 'es' ? 'Mando TruSystem' : 'TruSystem Agintea', count: OPERATING_TABLE_VIDEOS.filter(v => v.category === 'mesa_trusystem').length },
-              { id: 'transfer', label: language === 'es' ? 'Transfer & Columna' : 'Transferra & Zutabea', count: OPERATING_TABLE_VIDEOS.filter(v => v.category === 'transfer').length }
+              { id: 'transfer', label: language === 'es' ? 'Transfer & Columna' : 'Transferra & Zutabea', count: OPERATING_TABLE_VIDEOS.filter(v => v.category === 'transfer').length },
+              { id: 'q1_navegada', label: language === 'es' ? 'Q1 · Navegada' : 'Q1 · Nabigatua', count: OPERATING_TABLE_VIDEOS.filter(v => v.category === 'q1_navegada').length }
             ].map((cat) => (
               <button
                 key={cat.id}

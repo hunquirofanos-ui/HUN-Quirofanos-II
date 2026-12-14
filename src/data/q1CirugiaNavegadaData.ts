@@ -20,6 +20,7 @@ export interface Q1ChecklistItem {
 }
 
 export const Q1_NAVEGADA_PDF_URL = 'assets/aistudio/Protocolo_cirugia_navegada_Q1_reorganizado_f8424e6f.pdf';
+export const Q1_CABEZAL_VIDEO_URL = 'assets/aistudio/VID20261110084828_24f41acc.mp4';
 
 export const Q1_NAVEGADA_PHOTOS: Record<string, Q1ProtocolPhoto> = {
   portada: {

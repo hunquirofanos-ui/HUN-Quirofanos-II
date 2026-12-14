@@ -110,7 +110,7 @@ export const HomeWelcomeView: React.FC<HomeWelcomeViewProps> = ({
     {
       id: 'videos',
       title: language === 'es' ? 'Videoteca Técnica Oficial' : 'Bideoteka Tekniko Ofiziala',
-      badge: language === 'es' ? '11 Tutoriales' : '11 Tutoretza',
+      badge: language === 'es' ? '12 Tutoriales' : '12 Tutoretza',
       badgeColor: 'bg-red-100 text-red-800 dark:bg-red-950/80 dark:text-red-300 border-red-200 dark:border-red-800',
       description: language === 'es'
         ? 'Videotutoriales TruSystem: carro de tracción (conexión, atasco, desconexión), silla de playa, perneras y mando.'

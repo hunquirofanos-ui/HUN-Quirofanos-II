@@ -574,6 +574,21 @@ export const GLOBAL_SEARCH_INDEX: GlobalSearchResult[] = [
     keywords: ['fichas', 'fichas oficiales', 'documentos', 'fotos escaneadas', 'documentacion', 'cartel aviso']
   },
   {
+    id: 'vid-q1-cabezal-navegada',
+    title: 'Vídeo Q1 Navegada: Desbloqueo y Colocación de Pieza de Mesa de Carbono',
+    titleEu: 'Q1 Nabigatua Bideoa: Karbonozko Mahaiaren Pieza Askatu eta Jartzea',
+    category: 'videos_docs',
+    categoryLabel: 'Vídeos & Documentación',
+    categoryLabelEu: 'Bideoak & Agiriak',
+    operatingRoom: 'Quirófano 1 (Cirugía Navegada)',
+    description: 'Vídeo práctico en Q1 sobre el desbloqueo lateral, extracción por guías y colocación segura del cabecero/pieza desmontable en la mesa de carbono.',
+    descriptionEu: 'Q1eko bideo praktikoa: karbonozko mahaiaren piezaren desblokeoa, ateratzea eta berriro blokeatzea.',
+    badge: 'Vídeo Q1 Navegada',
+    badgeColor: 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300',
+    targetTab: 'q1_navegada',
+    keywords: ['video q1', 'navegada', 'mesa carbono', 'carbono', 'cabezal', 'cabecero', 'quitar pieza', 'poner pieza', 'pomo lateral', 'q1']
+  },
+  {
     id: 'q1-cirugia-navegada-protocol',
     title: 'Protocolo Cirugía Navegada · Quirófano 1 (Mesa de Carbono, Loop-X y Brainlab)',
     titleEu: 'Kirurgia Nabigatuaren Protokoloa · 1. Ebakigela (Karbonozko Mahaia, Loop-X eta Brainlab)',

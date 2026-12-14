@@ -31,7 +31,7 @@ import { Language, SurgeryProtocol } from '../types/operatingRoom';
 import { TRANSLATIONS } from '../i18n/translations';
 import { OrlEquipmentSection } from './OrlEquipmentSection';
 import { Q1CirugiaNavegadaSection } from './Q1CirugiaNavegadaSection';
-import { Q1_NAVEGADA_PDF_URL, Q1_NAVEGADA_PHOTOS } from '../data/q1CirugiaNavegadaData';
+import { Q1_CABEZAL_VIDEO_URL, Q1_NAVEGADA_PDF_URL, Q1_NAVEGADA_PHOTOS } from '../data/q1CirugiaNavegadaData';
 import { ORL_GUIDE_PDF, ORL_PANORAMIC_PHOTO } from '../data/orlEquipmentData';
 
 interface OperatingRoomsSpecialtiesHubProps {
@@ -217,7 +217,8 @@ export const OperatingRoomsSpecialtiesHub: React.FC<OperatingRoomsSpecialtiesHub
     ? OPERATING_TABLE_VIDEOS.filter(v => {
         if (activeHub.id === 'Q7-Q8') return v.category === 'trauma' || v.operatingRooms.includes('7');
         if (activeHub.id === 'Q5-Q6') return v.category === 'urologia' || v.operatingRooms.includes('5');
-        if (activeHub.id === 'Q1') return v.category === 'transfer' || v.category === 'trauma';
+        if (activeHub.id === 'Q2') return v.operatingRooms.includes('Quirófano 2');
+        if (activeHub.id === 'Q1') return v.category === 'q1_navegada' || v.category === 'transfer' || v.category === 'trauma';
         return false;
       })
     : [];
@@ -476,81 +477,134 @@ export const OperatingRoomsSpecialtiesHub: React.FC<OperatingRoomsSpecialtiesHub
 
               {/* PRESENTATION CARD: QUIRÓFANO 1 · CIRUGÍA NAVEGADA (MESA DE CARBONO, LOOP-X & BRAINLAB) */}
               {activeHub.id === 'Q1' && (
-                <div className={`p-5 sm:p-7 rounded-3xl border transition-all ${
-                  nightMode
-                    ? 'bg-gradient-to-br from-slate-900 via-slate-900 to-rose-950/30 border-rose-800/80'
-                    : 'bg-gradient-to-br from-rose-50/70 via-white to-slate-50 border-rose-200 shadow-sm'
-                }`}>
-                  <div className="flex flex-col lg:flex-row items-stretch gap-6">
-                    {/* Left: Authentic Photo of Q1 Navigated Surgery Setup */}
-                    <div
-                      onClick={() => setSelectedPhotoModal({
-                        src: `${import.meta.env.BASE_URL}${Q1_NAVEGADA_PHOTOS.portada.src}`,
-                        title: language === 'es' ? 'Cirugía Navegada · Quirófano 1 · Hospital Universitario de Navarra' : 'Kirurgia Nabigatua · 1. Ebakigela · NUO',
-                        subtitle: language === 'es' ? 'Mesa de carbono, transformador, sistema Loop-X y microscopio quirúrgico preparados en Q1.' : 'Karbonozko mahaia, transformadorea, Loop-X sistema eta mikroskopioa Q1ean prestatuta.'
-                      })}
-                      className="lg:w-5/12 relative aspect-[4/3] rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 dark:border-slate-800 group cursor-pointer shadow-md shrink-0"
-                    >
-                      <img
-                        src={`${import.meta.env.BASE_URL}${Q1_NAVEGADA_PHOTOS.portada.src}`}
-                        alt="Cirugía Navegada Quirófano 1 HUN"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent flex flex-col justify-end p-4">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-[11px] font-bold text-white bg-black/60 backdrop-blur-xs px-2.5 py-1 rounded-lg border border-white/20 flex items-center gap-1.5">
-                            <Maximize2 className="w-3.5 h-3.5 text-rose-400" />
-                            <span>{language === 'es' ? 'Tocar para ampliar foto' : 'Ukitu argazkia handitzeko'}</span>
-                          </span>
-                          <span className="text-[10px] font-bold text-rose-300 bg-rose-950/80 px-2 py-0.5 rounded-md border border-rose-800">
-                            HUN Q1 · 21 Fotos
-                          </span>
+                <div className="space-y-6">
+                  <div className={`p-5 sm:p-7 rounded-3xl border transition-all ${
+                    nightMode
+                      ? 'bg-gradient-to-br from-slate-900 via-slate-900 to-rose-950/30 border-rose-800/80'
+                      : 'bg-gradient-to-br from-rose-50/70 via-white to-slate-50 border-rose-200 shadow-sm'
+                  }`}>
+                    <div className="flex flex-col lg:flex-row items-stretch gap-6">
+                      {/* Left: Authentic Photo of Q1 Navigated Surgery Setup */}
+                      <div
+                        onClick={() => setSelectedPhotoModal({
+                          src: `${import.meta.env.BASE_URL}${Q1_NAVEGADA_PHOTOS.portada.src}`,
+                          title: language === 'es' ? 'Cirugía Navegada · Quirófano 1 · Hospital Universitario de Navarra' : 'Kirurgia Nabigatua · 1. Ebakigela · NUO',
+                          subtitle: language === 'es' ? 'Mesa de carbono, transformador, sistema Loop-X y microscopio quirúrgico preparados en Q1.' : 'Karbonozko mahaia, transformadorea, Loop-X sistema eta mikroskopioa Q1ean prestatuta.'
+                        })}
+                        className="lg:w-5/12 relative aspect-[4/3] rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 dark:border-slate-800 group cursor-pointer shadow-md shrink-0"
+                      >
+                        <img
+                          src={`${import.meta.env.BASE_URL}${Q1_NAVEGADA_PHOTOS.portada.src}`}
+                          alt="Cirugía Navegada Quirófano 1 HUN"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent flex flex-col justify-end p-4">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[11px] font-bold text-white bg-black/60 backdrop-blur-xs px-2.5 py-1 rounded-lg border border-white/20 flex items-center gap-1.5">
+                              <Maximize2 className="w-3.5 h-3.5 text-rose-400" />
+                              <span>{language === 'es' ? 'Tocar para ampliar foto' : 'Ukitu argazkia handitzeko'}</span>
+                            </span>
+                            <span className="text-[10px] font-bold text-rose-300 bg-rose-950/80 px-2 py-0.5 rounded-md border border-rose-800">
+                              HUN Q1 · 21 Fotos
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Right: Technical Summary & Direct Actions */}
+                      <div className="lg:w-7/12 flex flex-col justify-between space-y-4">
+                        <div className="space-y-3">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-100 dark:bg-rose-950/80 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
+                              <Compass className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
+                              <span>{language === 'es' ? 'Protocolo de Actuación del Celador' : 'Zeladorearen Jarduketa Protokoloa'}</span>
+                            </div>
+                            <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800">
+                              {language === 'es' ? 'Borrador · Pendiente de validación' : 'Zirriborroa · Balioztatzeke'}
+                            </span>
+                          </div>
+
+                          <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white leading-snug">
+                            {language === 'es' ? 'Cirugía Navegada · Quirófano 1' : 'Kirurgia Nabigatua · 1. Ebakigela'}
+                          </h3>
+
+                          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            {language === 'es'
+                              ? 'Guía práctica completa (12 apartados y 21 fotografías reales): preparación y traslado de la mesa de carbono desde maternal, transformador y mandos (MAQUET / GETINGE), accesorios (tríneo, alargaderas de Q2 y bracero), orientación para el Loop-X, neuronavegador Brainlab Curve, transferencias cama-mesa a prono, microscopio, tabla de límites y checklist previo interactivo.'
+                              : 'Gida praktiko osoa (12 atal eta 21 benetako argazki): karbonozko mahaiaren lekualdatzea, transformadorea eta aginteak, osagarriak (lerak, Q2ko luzagarriak, bracero), Loop-X orientazioa, Brainlab Curve, zirkuitua eta checklist interaktiboa.'}
+                          </p>
+                        </div>
+
+                        <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
+                          <button
+                            onClick={() => setShowQ1Navegada(true)}
+                            className="flex-1 py-3 px-4 rounded-xl text-xs font-extrabold bg-rose-600 hover:bg-rose-700 text-white transition-all shadow-sm flex items-center justify-center gap-2 group"
+                          >
+                            <Compass className="w-4 h-4" />
+                            <span>{language === 'es' ? 'Abrir Protocolo Completo e Interactivo (12 Apartados)' : 'Protokolo Osoa Ireki (12 Atal)'}</span>
+                            <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                          </button>
+                          <a
+                            href={`${import.meta.env.BASE_URL}${Q1_NAVEGADA_PDF_URL}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="py-3 px-4 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center justify-center gap-1.5 shrink-0"
+                          >
+                            <FileText className="w-4 h-4 text-rose-600" />
+                            <span>{language === 'es' ? 'Ver PDF' : 'Ikusi PDFa'}</span>
+                          </a>
                         </div>
                       </div>
                     </div>
+                  </div>
 
-                    {/* Right: Technical Summary & Direct Actions */}
-                    <div className="lg:w-7/12 flex flex-col justify-between space-y-4">
-                      <div className="space-y-3">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-100 dark:bg-rose-950/80 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
-                            <Compass className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
-                            <span>{language === 'es' ? 'Protocolo de Actuación del Celador' : 'Zeladorearen Jarduketa Protokoloa'}</span>
-                          </div>
-                          <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800">
-                            {language === 'es' ? 'Borrador · Pendiente de validación' : 'Zirriborroa · Balioztatzeke'}
-                          </span>
+                  {/* Vídeo práctico Q1: Desbloqueo, retirada y colocación de la pieza del cabecero de la mesa de carbono */}
+                  <div className={`p-5 sm:p-7 rounded-3xl border transition-all ${
+                    nightMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-rose-200 shadow-sm'
+                  }`}>
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                      <div className="lg:col-span-5 space-y-2">
+                        <div className="relative rounded-2xl overflow-hidden bg-black border border-slate-800 shadow-md aspect-[9/16] max-h-[380px] mx-auto w-full flex items-center justify-center">
+                          <video
+                            src={`${import.meta.env.BASE_URL}${Q1_CABEZAL_VIDEO_URL}`}
+                            controls
+                            playsInline
+                            preload="metadata"
+                            className="w-full h-full object-contain bg-black"
+                          />
                         </div>
-
-                        <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white leading-snug">
-                          {language === 'es' ? 'Cirugía Navegada · Quirófano 1' : 'Kirurgia Nabigatua · 1. Ebakigela'}
+                      </div>
+                      <div className="lg:col-span-7 space-y-3">
+                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-100 dark:bg-rose-950/80 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
+                          <Video className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
+                          <span>{language === 'es' ? 'Vídeo Práctico · Q1 Cirugía Navegada' : 'Bideo Praktikoa · Q1 Kirurgia Nabigatua'}</span>
+                        </div>
+                        <h3 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white leading-snug">
+                          {language === 'es'
+                            ? 'Retirada y Colocación de la Pieza del Cabecero en la Mesa de Carbono'
+                            : 'Karbonozko Mahaiaren Burukoaren Pieza Kendu eta Jartzea'}
                         </h3>
-
                         <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                           {language === 'es'
-                            ? 'Guía práctica completa (12 apartados y 21 fotografías reales): preparación y traslado de la mesa de carbono desde maternal, transformador y mandos (MAQUET / GETINGE), accesorios (tríneo, alargaderas de Q2 y bracero), orientación para el Loop-X, neuronavegador Brainlab Curve, transferencias cama-mesa a prono, microscopio, tabla de límites y checklist previo interactivo.'
-                            : 'Gida praktiko osoa (12 atal eta 21 benetako argazki): karbonozko mahaiaren lekualdatzea, transformadorea eta aginteak, osagarriak (lerak, Q2ko luzagarriak, bracero), Loop-X orientazioa, Brainlab Curve, zirkuitua eta checklist interaktiboa.'}
+                            ? 'Demostración práctica en Quirófano 1 del sistema de desbloqueo lateral de la mesa de carbono para retirar la pieza desmontable por sus guías metálicas y volver a encajarla a ras y bloquearla sin holguras durante la preparación para cirugía navegada.'
+                            : '1. Ebakigelako benetako erakustaldia: karbonozko mahaiaren alboko desblokeo-sistema pieza gida metalikoetatik ateratzeko eta berriro segurtasunez blokeatzeko.'}
                         </p>
-                      </div>
-
-                      <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
-                        <button
-                          onClick={() => setShowQ1Navegada(true)}
-                          className="flex-1 py-3 px-4 rounded-xl text-xs font-extrabold bg-rose-600 hover:bg-rose-700 text-white transition-all shadow-sm flex items-center justify-center gap-2 group"
-                        >
-                          <Compass className="w-4 h-4" />
-                          <span>{language === 'es' ? 'Abrir Protocolo Completo e Interactivo (12 Apartados)' : 'Protokolo Osoa Ireki (12 Atal)'}</span>
-                          <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                        </button>
-                        <a
-                          href={`${import.meta.env.BASE_URL}${Q1_NAVEGADA_PDF_URL}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="py-3 px-4 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center justify-center gap-1.5 shrink-0"
-                        >
-                          <FileText className="w-4 h-4 text-rose-600" />
-                          <span>{language === 'es' ? 'Ver PDF' : 'Ikusi PDFa'}</span>
-                        </a>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs pt-1">
+                          {[
+                            { es: 'Tirar del pomo lateral de desbloqueo y deslizar por los raíles con suavidad.', eu: 'Tiratu alboko desblokeo-eskutokitik eta irristatu astiro errailetatik.' },
+                            { es: 'Confirmar el encaje a ras y bloqueo firme en ambos raíles sin holguras.', eu: 'Egiaztatu bi errailetan blokeo irmoa geratzen dela.' }
+                          ].map((tip, tIdx) => (
+                            <div
+                              key={tIdx}
+                              className={`p-3 rounded-xl border flex items-start gap-2 ${
+                                nightMode ? 'bg-slate-950/70 border-slate-800 text-slate-200' : 'bg-rose-50/50 border-rose-200 text-slate-800'
+                              }`}
+                            >
+                              <CheckCircle2 className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                              <span>{language === 'es' ? tip.es : tip.eu}</span>
+                            </div>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </div>

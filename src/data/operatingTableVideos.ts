@@ -3,7 +3,7 @@ export interface TableVideoItem {
   id: string;
   title: string;
   titleEu: string;
-  category: 'trauma' | 'urologia' | 'mesa_trusystem' | 'transfer';
+  category: 'trauma' | 'urologia' | 'mesa_trusystem' | 'transfer' | 'q1_navegada';
   categoryLabel: string;
   categoryLabelEu: string;
   videoUrl: string;
@@ -388,5 +388,37 @@ export const OPERATING_TABLE_VIDEOS: TableVideoItem[] = [
     ],
     warningNote: 'Para volver a poner la mesa a cero tras una transferencia con postura no cero, es IMPRESCINDIBLE conectar el tablero a la columna primero. Nunca forzar el cero sobre el carro.',
     warningNoteEu: 'Zerotik kanpoko transferentziaren ondoren mahaia berriz zerora jartzeko, BEHAR-BEHARREZKOA da taula zutabera konektatzea lehenik. Inoiz ez behartu zeroa orgaren gainean.'
+  },
+  {
+    id: 'q1-navegada-cabezal-mesa',
+    title: 'Q1 Cirugía Navegada · Desbloqueo y Colocación de Pieza de la Mesa de Carbono',
+    titleEu: 'Q1 Kirurgia Nabigatua · Karbonozko Mahaiaren Pieza Askatu eta Jartzea',
+    category: 'q1_navegada',
+    categoryLabel: 'Cirugía Navegada (Q1)',
+    categoryLabelEu: 'Kirurgia Nabigatua (Q1)',
+    videoUrl: `${MEDIA_BASE}VID20261110084828_24f41acc.mp4`,
+    operatingRooms: 'Quirófano 1 (Cirugía Navegada · HUN)',
+    operatingRoomsEu: '1. Ebakigela (Kirurgia Nabigatua · NUO)',
+    duration: '00:12',
+    badge: 'Mesa Carbono Q1',
+    badgeEu: 'Q1 Karbono Mahaia',
+    summary: 'Demostración práctica real en Quirófano 1 sobre cómo accionar el pomo lateral de desbloqueo de la mesa de carbono, extraer la pieza/cabecero por sus guías metálicas y volver a alinearla, encajarla a ras y bloquearla con seguridad.',
+    summaryEu: '1. Ebakigelako benetako erakustaldia: karbonozko mahaiaren alboko desblokeo-eskutokia nola erabili, pieza gida metalikoetatik atera eta berriro segurtasunez blokeatu.',
+    keySteps: [
+      'Comprobar que la mesa de carbono está frenada y libre de carga antes de manipular la pieza.',
+      'Tirar/girar el pomo negro lateral de desbloqueo situado bajo el raíl de carbono.',
+      'Deslizar y extraer suavemente la sección sujetándola por ambos laterales.',
+      'Para recolocarla, alinear simultáneamente ambas guías metálicas con los raíles laterales.',
+      'Empujar a ras hasta hacer tope y comprobar que el pomo lateral bloquea sin holguras.'
+    ],
+    keyStepsEu: [
+      'Egiaztatu karbonozko mahaia balaztatuta eta kargarik gabe dagoela.',
+      'Tiratu karbonozko errailaren azpiko alboko desblokeo-eskutoki beltzetik.',
+      'Irristatu eta atera pieza bi alboetatik helduta.',
+      'Berriro jartzeko, lerrokatu bi gida metalikoak alboko errailekin.',
+      'Bultzatu topera arte eta egiaztatu alboko blokeoa holgurarik gabe geratzen dela.'
+    ],
+    warningNote: 'Verificar siempre que ambos raíles quedan bloqueados a ras sin holguras antes de apoyar el cabecero, extremidades o transferir al paciente.',
+    warningNoteEu: 'Egiaztatu beti bi errailak toperaino blokeatuta daudela pazienteari pasatu aurretik.'
   }
 ];

@@ -17,11 +17,13 @@ import {
   ShieldCheck,
   Sliders,
   Sparkles,
+  Video,
   Wrench,
   X
 } from 'lucide-react';
 import { Language } from '../types/operatingRoom';
 import {
+  Q1_CABEZAL_VIDEO_URL,
   Q1_FUNCTIONS_AND_LIMITS,
   Q1_NAVEGADA_PDF_URL,
   Q1_NAVEGADA_PHOTOS,
@@ -479,6 +481,55 @@ export const Q1CirugiaNavegadaSection: React.FC<Q1CirugiaNavegadaSectionProps> =
 
               <div className="lg:col-span-4">
                 {renderPhotoCard(Q1_NAVEGADA_PHOTOS.cabeceroPies)}
+              </div>
+            </div>
+
+            {/* Vídeo práctico Q1: Desbloqueo, retirada y colocación de la pieza/cabecero en la mesa de carbono */}
+            <div
+              className={`p-4 sm:p-5 rounded-2xl border grid grid-cols-1 lg:grid-cols-12 gap-5 items-center ${
+                nightMode ? 'bg-slate-950/70 border-slate-800' : 'bg-rose-50/40 border-rose-200'
+              }`}
+            >
+              <div className="lg:col-span-5 rounded-2xl overflow-hidden bg-black border border-slate-800 shadow-sm aspect-[9/16] max-h-[400px] mx-auto w-full flex items-center justify-center">
+                <video
+                  src={`${import.meta.env.BASE_URL}${Q1_CABEZAL_VIDEO_URL}`}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="w-full h-full object-contain bg-black"
+                />
+              </div>
+              <div className="lg:col-span-7 space-y-2.5">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
+                  <Video className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
+                  <span>{language === 'es' ? 'Vídeo Práctico Q1 · Mesa de Carbono' : 'Q1 Bideo Praktikoa · Karbonozko Mahaia'}</span>
+                </div>
+                <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white">
+                  {language === 'es'
+                    ? 'Desbloqueo, retirada y colocación de la pieza del cabecero en la mesa de carbono'
+                    : 'Karbonozko mahaiaren burukoaren pieza askatu, kendu eta jartzea'}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  {language === 'es'
+                    ? 'Demostración práctica en Quirófano 1 sobre cómo accionar el pomo lateral de desbloqueo de la mesa de carbono para extraer la pieza por sus guías metálicas y volver a alinearla, encajarla a ras y bloquearla con seguridad sin holguras.'
+                    : '1. Ebakigelako benetako erakustaldia: karbonozko mahaiaren alboko desblokeo-eskutokia nola erabili pieza gida metalikoetatik ateratzeko eta berriro segurtasunez lerrokatu eta blokeatzeko.'}
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs pt-1">
+                  {[
+                    { es: 'Accionar el pomo negro lateral y deslizar suavemente por los raíles.', eu: 'Eragin alboko eskutoki beltzari eta irristatu astiro errailetatik.' },
+                    { es: 'Al recolocar, alinear ambos raíles hasta hacer tope y confirmar el bloqueo.', eu: 'Berriro jartzean, lerrokatu bi errailak topera arte eta egiaztatu blokeoa.' }
+                  ].map((tip, idx) => (
+                    <div
+                      key={idx}
+                      className={`p-2.5 rounded-xl border flex items-start gap-2 ${
+                        nightMode ? 'bg-slate-900 border-slate-800 text-slate-200' : 'bg-white border-rose-200/80 text-slate-800'
+                      }`}
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                      <span>{language === 'es' ? tip.es : tip.eu}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </section>
