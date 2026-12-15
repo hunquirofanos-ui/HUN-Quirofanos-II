@@ -18,7 +18,8 @@ import {
   Table as TableIcon,
   CalendarClock,
   Weight,
-  Sliders
+  Sliders,
+  Video
 } from 'lucide-react';
 import {
   ORL_EQUIPMENT_LIST,
@@ -28,6 +29,7 @@ import {
   ORL_DOC_META,
   ORL_CIRCUIT_AND_LAYOUT,
   ORL_POSITIONS_DATA,
+  ORL_POSITION_VIDEOS,
   ORL_CUERNOS_TRANSFER,
   ORL_MATERNAL_TRANSFER,
   ORL_SUMMARY_TABLE
@@ -111,6 +113,11 @@ export const OrlEquipmentSection: React.FC<OrlEquipmentSectionProps> = ({
 
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
               {language === 'es' ? ORL_DOC_META.objectiveEs : ORL_DOC_META.objectiveEu}
+            </p>
+            <p className="text-[11px] font-bold text-sky-700 dark:text-sky-300">
+              {language === 'es'
+                ? 'Colaboradora en la documentación de Q2 (ORL): Nuria Martínez Izurzu (Enfermera de Quirófano 2)'
+                : 'Q2ko (ORL) dokumentazioko laguntzailea: Nuria Martínez Izurzu (2. Ebakigelako erizaina)'}
             </p>
           </div>
 
@@ -859,6 +866,64 @@ export const OrlEquipmentSection: React.FC<OrlEquipmentSectionProps> = ({
                   </div>
                 </div>
               ))}
+            </div>
+
+            {/* Vídeos Prácticos de Posiciones en Q2 (ORL) */}
+            <div className="space-y-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-400 flex items-center gap-2">
+                  <Video className="w-4 h-4" />
+                  <span>{language === 'es' ? 'Vídeos Prácticos de Posicionamiento en Q2 (ORL)' : 'Q2ko Posizioen Bideo Praktikoak (ORL)'}</span>
+                </h3>
+                <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800">
+                  3 Vídeos · 00:17
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                {ORL_POSITION_VIDEOS.map((vid) => (
+                  <div
+                    key={vid.id}
+                    className={`rounded-2xl border overflow-hidden flex flex-col justify-between ${
+                      nightMode ? 'bg-slate-950/70 border-slate-800' : 'bg-sky-50/30 border-sky-200'
+                    }`}
+                  >
+                    <div>
+                      <div className="aspect-[4/3] bg-black border-b border-slate-800 overflow-hidden flex items-center justify-center">
+                        <video
+                          src={`${import.meta.env.BASE_URL}${vid.src}`}
+                          controls
+                          playsInline
+                          preload="metadata"
+                          className="w-full h-full object-contain bg-black"
+                        />
+                      </div>
+                      <div className="p-3.5 space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800">
+                            {language === 'es' ? vid.badge : vid.badgeEu}
+                          </span>
+                          <span className="text-[10px] font-bold text-slate-500">{vid.duration}</span>
+                        </div>
+                        <h4 className="text-xs sm:text-sm font-black text-slate-900 dark:text-white leading-snug">
+                          {language === 'es' ? vid.title : vid.titleEu}
+                        </h4>
+                        <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                          {language === 'es' ? vid.description : vid.descriptionEu}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="px-3.5 pb-3.5 space-y-1.5">
+                      {vid.tips.map((tip, tIdx) => (
+                        <div key={tIdx} className="flex items-start gap-1.5 text-[11px] text-slate-700 dark:text-slate-300">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-sky-600 shrink-0 mt-0.5" />
+                          <span>{language === 'es' ? tip.es : tip.eu}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 

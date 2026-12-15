@@ -50,7 +50,7 @@ import {
 } from '../data/tablePreEntryProtocols';
 import { Language } from '../types/operatingRoom';
 import { TRANSLATIONS } from '../i18n/translations';
-import { ORL_CUERNOS_TRANSFER, ORL_POSITIONS_DATA } from '../data/orlEquipmentData';
+import { ORL_CUERNOS_TRANSFER, ORL_POSITIONS_DATA, ORL_POSITION_VIDEOS } from '../data/orlEquipmentData';
 
 interface TablePreEntryPreparationProps {
   nightMode: boolean;
@@ -1254,6 +1254,41 @@ export const TablePreEntryPreparation: React.FC<TablePreEntryPreparationProps> =
                   </div>
                 </div>
               ))}
+            </div>
+
+            <div className="pt-2 space-y-2.5 border-t border-slate-200 dark:border-slate-800">
+              <div className="flex items-center gap-1.5 text-xs font-black text-sky-900 dark:text-sky-200">
+                <Video className="w-3.5 h-3.5 text-sky-600" />
+                <span>{language === 'es' ? 'Vídeos Prácticos de Posiciones Q2 (ORL)' : 'Q2 Posizioen Bideo Praktikoak (ORL)'}</span>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                {ORL_POSITION_VIDEOS.map((vid) => (
+                  <div
+                    key={vid.id}
+                    className={`rounded-xl border overflow-hidden ${
+                      nightMode ? 'bg-slate-950/60 border-slate-800' : 'bg-sky-50/40 border-sky-200'
+                    }`}
+                  >
+                    <div className="aspect-[4/3] bg-black border-b border-slate-800 flex items-center justify-center">
+                      <video
+                        src={`${import.meta.env.BASE_URL}${vid.src}`}
+                        controls
+                        playsInline
+                        preload="metadata"
+                        className="w-full h-full object-contain bg-black"
+                      />
+                    </div>
+                    <div className="p-2.5 space-y-1">
+                      <span className="text-[11px] font-bold text-slate-900 dark:text-white block">
+                        {language === 'es' ? vid.title : vid.titleEu}
+                      </span>
+                      <span className="text-[10px] text-slate-500 dark:text-slate-400 line-clamp-2 block">
+                        {language === 'es' ? vid.description : vid.descriptionEu}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 

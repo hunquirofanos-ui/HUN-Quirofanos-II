@@ -602,6 +602,51 @@ export const GLOBAL_SEARCH_INDEX: GlobalSearchResult[] = [
     badgeColor: 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300',
     targetTab: 'q1_navegada',
     keywords: ['cirugia navegada', 'navegada', 'mesa carbono', 'carbono', 'loop-x', 'loop', 'brainlab', 'neuronavegador', 'trineo', 'alargaderas', 'bracero', 'transformador', 'prono', 'espalda', 'q1']
+  },
+  {
+    id: 'vid-q2-laringe-abierta',
+    title: 'Vídeo Q2 ORL: Posición en Cirugía Abierta de Laringe (Rodillo)',
+    titleEu: 'Q2 ORL Bideoa: Laringeko Kirurgia Irekiko Posizioa',
+    category: 'videos_docs',
+    categoryLabel: 'Vídeos & Documentación',
+    categoryLabelEu: 'Bideoak & Agiriak',
+    operatingRoom: 'Quirófano 2 (ORL)',
+    description: 'Hiperextensión cervical con rodillo de gomaespuma bajo los omóplatos (nunca en el hueco del cabezal), brazos cazados y sujeción del occipucio.',
+    descriptionEu: 'Zerbikal hiperestentsioa omoplatoen azpiko arrabolarekin eta okzipuzioa eutsita.',
+    badge: 'Vídeo Q2 ORL',
+    badgeColor: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300',
+    targetTab: 'q2',
+    keywords: ['video q2', 'laringe', 'cirugia abierta', 'rodillo', 'omoplatos', 'hiperextension', 'brazos cazados', 'occipucio', 'orl']
+  },
+  {
+    id: 'vid-q2-microcirugia-laringea',
+    title: 'Vídeo Q2 ORL: Microcirugía Laríngea y Láser (Posición Sniffing)',
+    titleEu: 'Q2 ORL Bideoa: Laringeko Mikrokirurgia eta Laserra (Sniffing)',
+    category: 'videos_docs',
+    categoryLabel: 'Vídeos & Documentación',
+    categoryLabelEu: 'Bideoak & Agiriak',
+    operatingRoom: 'Quirófano 2 (ORL)',
+    description: 'Decúbito supino en posición Sniffing con tres sábanas bajo la cabeza (elevación del occipucio 6–9 cm), mesa soporte y brazos cazados.',
+    descriptionEu: 'Sniffing posizioa hiru izararekin (6-9 cm), euskarri-mahaia eta besoak lotuta.',
+    badge: 'Vídeo Q2 ORL',
+    badgeColor: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300',
+    targetTab: 'q2',
+    keywords: ['video q2', 'microcirugia', 'laringea', 'laser', 'sniffing', 'tres sabanas', 'mesa soporte', 'orl']
+  },
+  {
+    id: 'vid-q2-touss',
+    title: 'Vídeo Q2 ORL: Posición y Montaje en Cirugía TOUSS',
+    titleEu: 'Q2 ORL Bideoa: TOUSS Kirurgiako Posizioa eta Muntaia',
+    category: 'videos_docs',
+    categoryLabel: 'Vídeos & Documentación',
+    categoryLabelEu: 'Bideoak & Agiriak',
+    operatingRoom: 'Quirófano 2 (ORL)',
+    description: 'Disposición de Q2 para cirugía transoral ultrasónica (TOUSS) señalando la mesa soporte y el brazo articulado.',
+    descriptionEu: 'Q2ko antolaketa TOUSS kirurgiarako: euskarri-mahaia eta beso artikulatua.',
+    badge: 'Vídeo Q2 ORL',
+    badgeColor: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300',
+    targetTab: 'q2',
+    keywords: ['video q2', 'touss', 'brazo articulado', 'mesa soporte', 'transoral', 'orl']
   }
 ];
 

@@ -394,8 +394,8 @@ export const ContactCreditsSection: React.FC<ContactCreditsSectionProps> = ({
           </div>
         </div>
 
-        {/* 4 Explicit Credits Blocks */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* Credits Blocks */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {/* Credit 1: Design & Development */}
           <div className={`p-4 sm:p-5 rounded-2xl border transition-all ${
             nightMode ? 'bg-slate-950/80 border-slate-800' : 'bg-white border-blue-100 shadow-2xs'
@@ -444,7 +444,31 @@ export const ContactCreditsSection: React.FC<ContactCreditsSectionProps> = ({
             </p>
           </div>
 
-          {/* Credit 3: Photography */}
+          {/* Credit 3: Q2 (ORL) Documentation Collaboration */}
+          <div className={`p-4 sm:p-5 rounded-2xl border transition-all ${
+            nightMode ? 'bg-slate-950/80 border-slate-800' : 'bg-white border-sky-200 shadow-2xs'
+          }`}>
+            <div className="flex items-center gap-3 mb-3">
+              <div className="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center font-black text-sm shadow-xs shrink-0">
+                NM
+              </div>
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 block">
+                  {language === 'es' ? 'Colaboradora Documentación Q2 (ORL)' : 'Q2ko (ORL) Dokumentazioko Laguntzailea'}
+                </span>
+                <h3 className="text-sm font-extrabold text-slate-900 dark:text-white leading-tight">
+                  Nuria Martínez Izurzu
+                </h3>
+              </div>
+            </div>
+            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              {language === 'es'
+                ? 'Enfermera del Quirófano 2 (ORL) del HUN. Colaboración y asesoramiento asistencial en la documentación, aparataje y protocolos referidos al Q2.'
+                : 'NUOko 2. Ebakigelako (ORL) erizaina. Elkarlana eta aholkularitza asistentziala Q2ko dokumentazioan, tresnerian eta protokoloetan.'}
+            </p>
+          </div>
+
+          {/* Credit 4: Photography */}
           <div className={`p-4 sm:p-5 rounded-2xl border transition-all ${
             nightMode ? 'bg-slate-950/80 border-slate-800' : 'bg-white border-blue-100 shadow-2xs'
           }`}>
@@ -468,7 +492,7 @@ export const ContactCreditsSection: React.FC<ContactCreditsSectionProps> = ({
             </p>
           </div>
 
-          {/* Credit 4: Technical Videos by Palex Medical */}
+          {/* Credit 5: Technical Videos by Palex Medical */}
           <div className={`p-4 sm:p-5 rounded-2xl border transition-all ${
             nightMode ? 'bg-slate-950/80 border-slate-800' : 'bg-white border-blue-100 shadow-2xs'
           }`}>

@@ -708,6 +708,91 @@ export const ORL_POSITIONS_DATA = {
   ] as OrlPositionImage[]
 };
 
+export interface OrlPositionVideo {
+  id: string;
+  src: string;
+  badge: string;
+  badgeEu: string;
+  title: string;
+  titleEu: string;
+  duration: string;
+  description: string;
+  descriptionEu: string;
+  tips: { es: string; eu: string }[];
+}
+
+export const ORL_POSITION_VIDEOS: OrlPositionVideo[] = [
+  {
+    id: 'q2-orl-cirugia-abierta-laringe',
+    src: 'assets/aistudio/V_deo_laringe_con_flechas_corregidas_13b0107f.mp4',
+    badge: 'Cirugía Abierta de Laringe',
+    badgeEu: 'Laringeko Kirurgia Irekia',
+    title: 'Posición en Cirugía Abierta de Laringe',
+    titleEu: 'Laringeko Kirurgia Irekiko Posizioa',
+    duration: '00:17',
+    description:
+      'Hiperextensión cervical con rodillo de gomaespuma debajo de los omóplatos (nunca en el hueco entre los dos acolchados negros del cabezal), brazos cazados sin braceros y sujeción del occipucio durante el deslizamiento.',
+    descriptionEu:
+      'Zerbikal hiperestentsioa omoplatoen azpiko arrabolarekin (inoiz ez burukoaren bi kuxinen arteko hutsunean), besoak lotuta eta burua eutsita.',
+    tips: [
+      {
+        es: 'Rodillo bajo omóplatos: NUNCA en el hueco del cabezal.',
+        eu: 'Arrabola omoplatoen azpian: INOIZ EZ burukoaren hutsunean.'
+      },
+      {
+        es: 'Sostener el occipucio durante el deslizamiento; brazos cazados sin braceros.',
+        eu: 'Eutsi okzipuzioari irristatzean; besoak lotuta, beso-euskarririk gabe.'
+      }
+    ]
+  },
+  {
+    id: 'q2-orl-microcirugia-laringea',
+    src: 'assets/aistudio/V_deo_microcirug_a_sin_inicio_443b3e6c.mp4',
+    badge: 'Microcirugía Laríngea y Láser',
+    badgeEu: 'Laringeko Mikrokirurgia eta Laserra',
+    title: 'Posición Sniffing en Microcirugía Laríngea y Láser',
+    titleEu: 'Sniffing Posizioa Laringeko Mikrokirurgian',
+    duration: '00:17',
+    description:
+      'Decúbito supino con extensión cervical pronunciada mediante tres sábanas bajo la cabeza (posición Sniffing, elevación del occipucio de 6–9 cm), mesa soporte y brazos cazados.',
+    descriptionEu:
+      'Ahoz gora, zerbikal estentsio nabarmena buruaren azpian hiru izara jarrita (Sniffing posizioa, 6–9 cm-ko altxatzea), euskarri-mahaia eta besoak lotuta.',
+    tips: [
+      {
+        es: 'Posición Sniffing: elevación del occipucio de 6–9 cm (3 sábanas bajo la cabeza).',
+        eu: 'Sniffing posizioa: okzipuzioa 6–9 cm altxatuta (3 izara).'
+      },
+      {
+        es: 'Mesa soporte colocada sobre almohadillado y brazos cazados.',
+        eu: 'Euskarri-mahaia babestuta eta besoak barruan lotuta.'
+      }
+    ]
+  },
+  {
+    id: 'q2-orl-posicion-touss',
+    src: 'assets/aistudio/V_deo_TOUSS_con_final_suave_fb95b123.mp4',
+    badge: 'Cirugía TOUSS',
+    badgeEu: 'TOUSS Kirurgia',
+    title: 'Posición y Montaje en Cirugía TOUSS',
+    titleEu: 'TOUSS Kirurgiako Posizioa eta Muntaia',
+    duration: '00:17',
+    description:
+      'Disposición en Quirófano 2 de ORL (Quirófano Central II · HUN) para cirugía transoral ultrasónica (TOUSS), identificando la mesa soporte y el brazo articulado.',
+    descriptionEu:
+      '2. ORL ebakigelako (Erdiko II Ebakigela · NUO) antolaketa TOUSS kirurgiarako: euskarri-mahaia eta beso artikulatua.',
+    tips: [
+      {
+        es: 'Identificación de la mesa soporte y del brazo articulado del sistema TOUSS.',
+        eu: 'Euskarri-mahaiaren eta TOUSS sistemaren beso artikulatuaren kokapena.'
+      },
+      {
+        es: 'Colocar el prolongador en el lado izquierdo de la mesa para instalar el brazo.',
+        eu: 'Jarri luzagailua mahaiaren ezkerreko aldean besoa instalatzeko.'
+      }
+    ]
+  }
+];
+
 export const ORL_CUERNOS_TRANSFER = {
   titleEs: '5. Transfer: Preparación de la Mesa Quirúrgica y Accesorios («Cuernos»)',
   titleEu: '5. Transferra: Mahai Kirurgikoaren Prestaketa eta Osagarriak («Cuernos»)',

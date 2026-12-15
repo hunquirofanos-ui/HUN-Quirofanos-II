@@ -110,7 +110,7 @@ export const HomeWelcomeView: React.FC<HomeWelcomeViewProps> = ({
     {
       id: 'videos',
       title: language === 'es' ? 'Videoteca Técnica Oficial' : 'Bideoteka Tekniko Ofiziala',
-      badge: language === 'es' ? '12 Tutoriales' : '12 Tutoretza',
+      badge: language === 'es' ? '15 Tutoriales' : '15 Tutoretza',
       badgeColor: 'bg-red-100 text-red-800 dark:bg-red-950/80 dark:text-red-300 border-red-200 dark:border-red-800',
       description: language === 'es'
         ? 'Videotutoriales TruSystem: carro de tracción (conexión, atasco, desconexión), silla de playa, perneras y mando.'
@@ -125,8 +125,8 @@ export const HomeWelcomeView: React.FC<HomeWelcomeViewProps> = ({
       badge: 'hunquirofanos@gmail.com',
       badgeColor: 'bg-violet-100 text-violet-800 dark:bg-violet-950/80 dark:text-violet-300 border-violet-200 dark:border-violet-800',
       description: language === 'es'
-        ? 'Canal directo de consultas y autoría: David Tabernero Garin, colaboración Urología Lain Nagore y fotos de David y Lain.'
-        : 'Harremanetarako kanala eta egiletza: David Tabernero Garin, Lain Nagore eta proiektuaren kredituak.',
+        ? 'Canal directo de consultas y autoría: David Tabernero Garin, Lain Nagore (Urología), Nuria Martínez Izurzu (Q2 ORL) y fotos de David y Lain.'
+        : 'Harremanetarako kanala eta egiletza: David Tabernero Garin, Lain Nagore (Urologia), Nuria Martínez Izurzu (Q2 ORL) eta proiektuaren kredituak.',
       icon: Mail,
       color: 'from-violet-500 to-purple-600',
       cta: language === 'es' ? 'Ver contacto y créditos' : 'Ikusi kontaktua eta kredituak'
@@ -216,7 +216,7 @@ export const HomeWelcomeView: React.FC<HomeWelcomeViewProps> = ({
                 className="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-red-600 hover:bg-red-700 transition-all flex items-center gap-2 shadow-sm"
               >
                 <Video className="w-4 h-4" />
-                <span>{language === 'es' ? 'Videoteca (11 vídeos)' : 'Bideoteka (11 bideo)'}</span>
+                <span>{language === 'es' ? 'Videoteca (15 vídeos)' : 'Bideoteka (15 bideo)'}</span>
               </button>
             </div>
           </div>

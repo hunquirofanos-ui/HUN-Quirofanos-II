@@ -32,7 +32,7 @@ import { TRANSLATIONS } from '../i18n/translations';
 import { OrlEquipmentSection } from './OrlEquipmentSection';
 import { Q1CirugiaNavegadaSection } from './Q1CirugiaNavegadaSection';
 import { Q1_CABEZAL_VIDEO_URL, Q1_NAVEGADA_PDF_URL, Q1_NAVEGADA_PHOTOS } from '../data/q1CirugiaNavegadaData';
-import { ORL_GUIDE_PDF, ORL_PANORAMIC_PHOTO } from '../data/orlEquipmentData';
+import { ORL_GUIDE_PDF, ORL_PANORAMIC_PHOTO, ORL_POSITION_VIDEOS } from '../data/orlEquipmentData';
 
 interface OperatingRoomsSpecialtiesHubProps {
   nightMode: boolean;
@@ -217,7 +217,7 @@ export const OperatingRoomsSpecialtiesHub: React.FC<OperatingRoomsSpecialtiesHub
     ? OPERATING_TABLE_VIDEOS.filter(v => {
         if (activeHub.id === 'Q7-Q8') return v.category === 'trauma' || v.operatingRooms.includes('7');
         if (activeHub.id === 'Q5-Q6') return v.category === 'urologia' || v.operatingRooms.includes('5');
-        if (activeHub.id === 'Q2') return v.operatingRooms.includes('Quirófano 2');
+        if (activeHub.id === 'Q2') return v.category === 'orl' || v.operatingRooms.includes('Quirófano 2');
         if (activeHub.id === 'Q1') return v.category === 'q1_navegada' || v.category === 'transfer' || v.category === 'trauma';
         return false;
       })
@@ -613,6 +613,7 @@ export const OperatingRoomsSpecialtiesHub: React.FC<OperatingRoomsSpecialtiesHub
 
               {/* PRESENTATION CARD: QUIRÓFANO 2 (ORL) CON FOTOGRAFÍA PANORÁMICA DE LA SALA */}
               {activeHub.id === 'Q2' && (
+                <>
                 <div className={`p-5 sm:p-7 rounded-3xl border transition-all ${
                   nightMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-sm'
                 }`}>
@@ -690,6 +691,74 @@ export const OperatingRoomsSpecialtiesHub: React.FC<OperatingRoomsSpecialtiesHub
                     </div>
                   </div>
                 </div>
+
+                {/* 3 Vídeos Prácticos de Posiciones en Q2 (ORL) */}
+                <div className={`mt-6 p-5 sm:p-7 rounded-3xl border space-y-5 transition-all ${
+                  nightMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-sky-200 shadow-sm'
+                }`}>
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div className="space-y-1">
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-sky-100 dark:bg-sky-950/80 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800">
+                        <Video className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
+                        <span>{language === 'es' ? 'Vídeos Prácticos · Quirófano 2 (ORL)' : 'Bideo Praktikoak · 2. Ebakigela (ORL)'}</span>
+                      </div>
+                      <h3 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white leading-snug">
+                        {language === 'es'
+                          ? 'Posicionamiento en Laringe Abierta, Microcirugía Laríngea y Cirugía TOUSS'
+                          : 'Laringe Irekia, Mikrokirurgia eta TOUSS Posizioak'}
+                      </h3>
+                    </div>
+                    <span className="text-xs font-bold px-3 py-1.5 rounded-xl bg-sky-50 dark:bg-sky-950/70 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800 self-start sm:self-auto shrink-0">
+                      3 Vídeos · HUN Q2
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                    {ORL_POSITION_VIDEOS.map((vid) => (
+                      <div
+                        key={vid.id}
+                        className={`rounded-2xl border overflow-hidden flex flex-col justify-between ${
+                          nightMode ? 'bg-slate-950/70 border-slate-800' : 'bg-sky-50/40 border-sky-200'
+                        }`}
+                      >
+                        <div>
+                          <div className="aspect-[4/3] bg-black border-b border-slate-800 overflow-hidden flex items-center justify-center">
+                            <video
+                              src={`${import.meta.env.BASE_URL}${vid.src}`}
+                              controls
+                              playsInline
+                              preload="metadata"
+                              className="w-full h-full object-contain bg-black"
+                            />
+                          </div>
+                          <div className="p-4 space-y-2">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800">
+                                {language === 'es' ? vid.badge : vid.badgeEu}
+                              </span>
+                              <span className="text-[10px] font-bold text-slate-500">{vid.duration}</span>
+                            </div>
+                            <h4 className="text-sm font-black text-slate-900 dark:text-white leading-snug">
+                              {language === 'es' ? vid.title : vid.titleEu}
+                            </h4>
+                            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                              {language === 'es' ? vid.description : vid.descriptionEu}
+                            </p>
+                          </div>
+                        </div>
+                        <div className="px-4 pb-4 space-y-1.5">
+                          {vid.tips.map((tip, tIdx) => (
+                            <div key={tIdx} className="flex items-start gap-1.5 text-[11px] text-slate-700 dark:text-slate-300">
+                              <CheckCircle2 className="w-3.5 h-3.5 text-sky-600 shrink-0 mt-0.5" />
+                              <span>{language === 'es' ? tip.es : tip.eu}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                </>
               )}
 
           {/* SPECIAL BANNER: PROTOCOLO CIRUGÍA DE HOMBRO EN SILLA DE PLAYA (Q7–Q8 TRAUMA) */}

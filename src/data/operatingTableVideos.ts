@@ -3,7 +3,7 @@ export interface TableVideoItem {
   id: string;
   title: string;
   titleEu: string;
-  category: 'trauma' | 'urologia' | 'mesa_trusystem' | 'transfer' | 'q1_navegada';
+  category: 'trauma' | 'urologia' | 'mesa_trusystem' | 'transfer' | 'q1_navegada' | 'orl';
   categoryLabel: string;
   categoryLabelEu: string;
   videoUrl: string;
@@ -420,5 +420,93 @@ export const OPERATING_TABLE_VIDEOS: TableVideoItem[] = [
     ],
     warningNote: 'Verificar siempre que ambos raíles quedan bloqueados a ras sin holguras antes de apoyar el cabecero, extremidades o transferir al paciente.',
     warningNoteEu: 'Egiaztatu beti bi errailak toperaino blokeatuta daudela pazienteari pasatu aurretik.'
+  },
+  {
+    id: 'q2-orl-cirugia-abierta-laringe',
+    title: 'Q2 ORL · Posición en Cirugía Abierta de Laringe (Rodillo bajo Omóplatos)',
+    titleEu: 'Q2 ORL · Laringeko Kirurgia Irekiko Posizioa (Arrabola Omoplatoen Azpian)',
+    category: 'orl',
+    categoryLabel: 'Otorrinolaringología (Q2)',
+    categoryLabelEu: 'Otorrinolaringologia (Q2)',
+    videoUrl: `${MEDIA_BASE}V_deo_laringe_con_flechas_corregidas_13b0107f.mp4`,
+    operatingRooms: 'Quirófano 2 (ORL · HUN)',
+    operatingRoomsEu: '2. Ebakigela (ORL · NUO)',
+    duration: '00:17',
+    badge: 'Laringe Abierta Q2',
+    badgeEu: 'Laringe Irekia Q2',
+    summary: 'Posición de hiperextensión cervical para cirugía abierta de laringe en Q2 (ORL): colocación del rodillo de gomaespuma debajo de los omóplatos, brazos cazados sin braceros y sujeción manual del occipucio durante el deslizamiento.',
+    summaryEu: 'Zerbikal hiperestentsio posizioa Q2ko laringeko kirurgia irekirako: gomazko arrabola omoplatoen azpian, besoak barruan lotuta eta okzipuzioa eutsita irristatzean.',
+    keySteps: [
+      'Sostener y acunar manualmente el occipucio durante todo el deslizamiento del paciente.',
+      'Colocar el rodillo de gomaespuma debajo de los omóplatos para lograr la hiperextensión cervical.',
+      'NO colocar nunca el rodillo encima del hueco entre los dos acolchados negros del cabezal.',
+      'Dejar ambos brazos metidos (cazados) sin braceros y asegurar sujeciones acolchadas.'
+    ],
+    keyStepsEu: [
+      'Eutsi eskuz okzipuzioari pazientea irristatzen den bitartean.',
+      'Jarri gomazko arrabola omoplatoen azpian zerbikal hiperestentsioa lortzeko.',
+      'INOIZ EZ jarri arrabola burukoaren bi kuxin beltzen arteko hutsunean.',
+      'Utzi bi besoak barruan lotuta (cazados), beso-euskarririk gabe.'
+    ],
+    warningNote: 'Nunca colocar el rodillo sobre el hueco entre los dos acolchados negros de la mesa quirúrgica, ya que provocaría inestabilidad cervical y del apoyo.',
+    warningNoteEu: 'Inoiz ez jarri arrabola mahaiaren bi kuxin beltzen arteko hutsunean.'
+  },
+  {
+    id: 'q2-orl-microcirugia-laringea',
+    title: 'Q2 ORL · Microcirugía Laríngea y Láser (Posición Sniffing)',
+    titleEu: 'Q2 ORL · Laringeko Mikrokirurgia eta Laserra (Sniffing Posizioa)',
+    category: 'orl',
+    categoryLabel: 'Otorrinolaringología (Q2)',
+    categoryLabelEu: 'Otorrinolaringologia (Q2)',
+    videoUrl: `${MEDIA_BASE}V_deo_microcirug_a_sin_inicio_443b3e6c.mp4`,
+    operatingRooms: 'Quirófano 2 (ORL · HUN)',
+    operatingRoomsEu: '2. Ebakigela (ORL · NUO)',
+    duration: '00:17',
+    badge: 'Sniffing Q2 ORL',
+    badgeEu: 'Sniffing Q2 ORL',
+    summary: 'Posicionamiento en decúbito supino para microcirugía laríngea y láser en Q2: extensión cervical pronunciada con tres sábanas bajo la cabeza (posición Sniffing, elevación del occipucio de 6–9 cm), mesa soporte y brazos cazados.',
+    summaryEu: 'Ahoz gorako posizioa Q2ko laringeko mikrokirurgia eta laserrerako: zerbikal estentsioa buruaren azpian hiru izara jarrita (Sniffing posizioa, 6–9 cm), euskarri-mahaia eta besoak lotuta.',
+    keySteps: [
+      'Colocar al paciente en decúbito supino horizontal en la mesa quirúrgica.',
+      'Situar un rodete firme de tres sábanas bajo la cabeza logrando posición Sniffing (elevación del occipucio de 6–9 cm).',
+      'Mantener ambos brazos cazados dentro de la mesa sin braceros.',
+      'Preparar y proteger el apoyo de la mesa soporte según indicaciones de Enfermería y Cirugía.'
+    ],
+    keyStepsEu: [
+      'Jarri pazientea ahoz gora horizontalean mahai kirurgikoan.',
+      'Jarri hiru izarako rodete irmoa buruaren azpian Sniffing posizioa lortzeko (6–9 cm).',
+      'Mantendu bi besoak barruan lotuta, beso-euskarririk gabe.',
+      'Prestatu eta babestu euskarri-mahaiaren euskarria.'
+    ],
+    warningNote: 'Verificar siempre con Anestesia la estabilidad de la vía aérea y la alineación cervical tras colocar el rodete de tres sábanas.',
+    warningNoteEu: 'Egiaztatu beti Anestesiarekin aire-bidearen egonkortasuna.'
+  },
+  {
+    id: 'q2-orl-posicion-touss',
+    title: 'Q2 ORL · Posición en Cirugía TOUSS (Mesa Soporte y Brazo Articulado)',
+    titleEu: 'Q2 ORL · TOUSS Kirurgiako Posizioa (Euskarri-mahaia eta Beso Artikulatu)',
+    category: 'orl',
+    categoryLabel: 'Otorrinolaringología (Q2)',
+    categoryLabelEu: 'Otorrinolaringologia (Q2)',
+    videoUrl: `${MEDIA_BASE}V_deo_TOUSS_con_final_suave_fb95b123.mp4`,
+    operatingRooms: 'Quirófano 2 (ORL · HUN)',
+    operatingRoomsEu: '2. Ebakigela (ORL · NUO)',
+    duration: '00:17',
+    badge: 'TOUSS Q2 ORL',
+    badgeEu: 'TOUSS Q2 ORL',
+    summary: 'Preparación del Quirófano 2 de ORL (Quirófano Central II · HUN) para cirugía transoral ultrasónica (TOUSS), identificando la mesa soporte y la fijación del brazo articulado.',
+    summaryEu: '2. ORL ebakigelaren (Erdiko II Ebakigela · NUO) prestaketa TOUSS kirurgiarako, euskarri-mahaia eta beso artikulatua identifikatuz.',
+    keySteps: [
+      'Instalar el prolongador en el lado izquierdo de la mesa para fijar el brazo articulado del TOUSS.',
+      'Colocar la mesa soporte en la zona indicada protegiendo al paciente con el almohadillado.',
+      'Recordar que si se realiza BAHA/PONTO el arco se coloca en el lado contrario al prolongador del TOUSS.'
+    ],
+    keyStepsEu: [
+      'Instalatu luzagailua mahaiaren ezkerreko aldean TOUSSen beso artikulatua jartzeko.',
+      'Kokatu euskarri-mahaia pazientea babesteko kuxinarekin.',
+      'BAHA/PONTO eginez gero, arkua TOUSSen luzagailuaren kontrako aldean jartzen da.'
+    ],
+    warningNote: 'Comprobar que el brazo articulado y la mesa soporte quedan firmemente anclados y sin interferencias con el campo estéril ni las tomas de gases.',
+    warningNoteEu: 'Egiaztatu beso artikulatua eta euskarri-mahaia ondo finkatuta daudela.'
   }
 ];
