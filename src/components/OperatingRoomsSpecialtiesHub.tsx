@@ -33,6 +33,7 @@ import { OrlEquipmentSection } from './OrlEquipmentSection';
 import { Q1CirugiaNavegadaSection } from './Q1CirugiaNavegadaSection';
 import { Q1_CABEZAL_VIDEO_URL, Q1_NAVEGADA_PDF_URL, Q1_NAVEGADA_PHOTOS } from '../data/q1CirugiaNavegadaData';
 import { ORL_GUIDE_PDF, ORL_PANORAMIC_PHOTO, ORL_POSITION_VIDEOS } from '../data/orlEquipmentData';
+import { UROLOGY_POSITIONS_VIDEO_URL, UROLOGY_POSITIONS_VIDEO_DATA } from '../data/urologyHunOfficialDoc';
 
 interface OperatingRoomsSpecialtiesHubProps {
   nightMode: boolean;
@@ -760,6 +761,59 @@ export const OperatingRoomsSpecialtiesHub: React.FC<OperatingRoomsSpecialtiesHub
                 </div>
                 </>
               )}
+
+          {/* VIDEO DESTACADO: QUIRÓFANOS 5 Y 6 · UROLOGÍA (POSICIONES QUIRÚRGICAS) */}
+          {activeHub.id === 'Q5-Q6' && (
+            <div className={`p-5 sm:p-7 rounded-3xl border transition-all ${
+              nightMode
+                ? 'bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950/40 border-indigo-800/80'
+                : 'bg-gradient-to-br from-indigo-50/70 via-white to-purple-50/50 border-indigo-200 shadow-sm'
+            }`}>
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div className="lg:col-span-6 space-y-2">
+                  <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-black shadow-md border border-slate-800">
+                    <video
+                      src={UROLOGY_POSITIONS_VIDEO_URL}
+                      controls
+                      playsInline
+                      preload="metadata"
+                      className="w-full h-full object-contain bg-black"
+                    />
+                  </div>
+                </div>
+                <div className="lg:col-span-6 space-y-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-indigo-100 text-indigo-900 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-300 dark:border-indigo-800">
+                      <Video className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+                      <span>{language === 'es' ? 'Vídeo Guía · Quirófanos 5 y 6 (Urología)' : 'Bideo Gida · 5 eta 6 Ebakigelak'}</span>
+                    </div>
+                    <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 dark:bg-indigo-950/70 text-indigo-800 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+                      {UROLOGY_POSITIONS_VIDEO_DATA.duration}
+                    </span>
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white leading-snug">
+                    {language === 'es' ? UROLOGY_POSITIONS_VIDEO_DATA.title : UROLOGY_POSITIONS_VIDEO_DATA.titleEu}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {language === 'es' ? UROLOGY_POSITIONS_VIDEO_DATA.description : UROLOGY_POSITIONS_VIDEO_DATA.descriptionEu}
+                  </p>
+                  <div className="space-y-2 pt-1">
+                    {UROLOGY_POSITIONS_VIDEO_DATA.highlights.map((item, idx) => (
+                      <div
+                        key={idx}
+                        className={`p-2.5 rounded-xl border text-xs flex items-start gap-2 ${
+                          nightMode ? 'bg-slate-950/70 border-slate-800 text-slate-200' : 'bg-white border-indigo-200/80 text-slate-800'
+                        }`}
+                      >
+                        <CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
+                        <span>{language === 'es' ? item.es : item.eu}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* SPECIAL BANNER: PROTOCOLO CIRUGÍA DE HOMBRO EN SILLA DE PLAYA (Q7–Q8 TRAUMA) */}
           {activeHub.id === 'Q7-Q8' && (

@@ -23,6 +23,8 @@ import {
   UROLOGY_PDF_URL, 
   UROLOGY_PILE_VIDEO_URL,
   UROLOGY_PILE_VIDEO_DATA,
+  UROLOGY_POSITIONS_VIDEO_URL,
+  UROLOGY_POSITIONS_VIDEO_DATA,
   UROLOGY_FIGURES, 
   UROLOGY_SECTIONS, 
   UROLOGY_FIGURES_IMAGE_MAP,
@@ -130,6 +132,68 @@ export const UrologyDocumentViewer: React.FC<UrologyDocumentViewerProps> = ({
               <span>{t.viewOriginalPdf}</span>
               <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
             </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Video Guía Completo Q5-Q6: Posiciones Quirúrgicas en Urología */}
+      <div
+        className={`p-6 rounded-2xl border transition-colors ${
+          nightMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-indigo-200 shadow-sm'
+        }`}
+      >
+        <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
+          <div className="flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 flex items-center justify-center shadow-2xs">
+              <Video className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-600 text-white uppercase tracking-wider">
+                  {language === 'es' ? 'Quirófanos 5 y 6 · Urología HUN' : '5 eta 6 Ebakigelak · NUO Urologia'}
+                </span>
+                <span className="text-xs text-slate-500 font-medium">
+                  {UROLOGY_POSITIONS_VIDEO_DATA.duration}
+                </span>
+              </div>
+              <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mt-0.5">
+                {language === 'es' ? UROLOGY_POSITIONS_VIDEO_DATA.title : UROLOGY_POSITIONS_VIDEO_DATA.titleEu}
+              </h3>
+            </div>
+          </div>
+        </div>
+
+        <p className="text-xs text-slate-600 dark:text-slate-300 mb-5 leading-relaxed">
+          {language === 'es' ? UROLOGY_POSITIONS_VIDEO_DATA.description : UROLOGY_POSITIONS_VIDEO_DATA.descriptionEu}
+        </p>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="lg:col-span-7">
+            <div className="relative rounded-2xl overflow-hidden bg-black aspect-[4/3] shadow-md border border-slate-700">
+              <video
+                src={UROLOGY_POSITIONS_VIDEO_URL}
+                controls
+                preload="metadata"
+                className="w-full h-full object-contain"
+                playsInline
+              />
+            </div>
+          </div>
+          <div className="lg:col-span-5 space-y-2.5">
+            <h4 className="text-xs font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+              {language === 'es' ? 'Resumen por bloques (9 apartados):' : 'Laburpena atalez atal (9 urrats):'}
+            </h4>
+            {UROLOGY_POSITIONS_VIDEO_DATA.highlights.map((item, idx) => (
+              <div
+                key={idx}
+                className={`p-3 rounded-xl border text-xs flex items-start gap-2 ${
+                  nightMode ? 'bg-slate-950/70 border-slate-800 text-slate-200' : 'bg-indigo-50/50 border-indigo-200 text-slate-800'
+                }`}
+              >
+                <CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
+                <span>{language === 'es' ? item.es : item.eu}</span>
+              </div>
+            ))}
           </div>
         </div>
       </div>

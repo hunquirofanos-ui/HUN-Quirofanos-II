@@ -51,6 +51,7 @@ import {
 import { Language } from '../types/operatingRoom';
 import { TRANSLATIONS } from '../i18n/translations';
 import { ORL_CUERNOS_TRANSFER, ORL_POSITIONS_DATA, ORL_POSITION_VIDEOS } from '../data/orlEquipmentData';
+import { UROLOGY_POSITIONS_VIDEO_URL, UROLOGY_POSITIONS_VIDEO_DATA } from '../data/urologyHunOfficialDoc';
 
 interface TablePreEntryPreparationProps {
   nightMode: boolean;
@@ -1721,6 +1722,33 @@ export const TablePreEntryPreparation: React.FC<TablePreEntryPreparationProps> =
                   )}
                 </div>
               ))}
+            </div>
+          </div>
+
+          {/* VIDEO GUÍA Q5-Q6: POSICIONES QUIRÚRGICAS EN UROLOGÍA */}
+          <div className={`p-4 sm:p-5 rounded-2xl border grid grid-cols-1 lg:grid-cols-12 gap-5 items-center ${
+            nightMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-indigo-200 shadow-2xs'
+          }`}>
+            <div className="lg:col-span-5 rounded-xl overflow-hidden bg-black border border-slate-800 aspect-[4/3] flex items-center justify-center">
+              <video
+                src={UROLOGY_POSITIONS_VIDEO_URL}
+                controls
+                playsInline
+                preload="metadata"
+                className="w-full h-full object-contain bg-black"
+              />
+            </div>
+            <div className="lg:col-span-7 space-y-2.5">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+                <Video className="w-3.5 h-3.5" />
+                <span>{language === 'es' ? 'Vídeo Guía · Q5–Q6 Urología (01:33)' : 'Bideo Gida · Q5–Q6 Urologia (01:33)'}</span>
+              </div>
+              <h3 className="text-sm sm:text-base font-black text-slate-900 dark:text-white">
+                {language === 'es' ? UROLOGY_POSITIONS_VIDEO_DATA.title : UROLOGY_POSITIONS_VIDEO_DATA.titleEu}
+              </h3>
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                {language === 'es' ? UROLOGY_POSITIONS_VIDEO_DATA.description : UROLOGY_POSITIONS_VIDEO_DATA.descriptionEu}
+              </p>
             </div>
           </div>
         </div>

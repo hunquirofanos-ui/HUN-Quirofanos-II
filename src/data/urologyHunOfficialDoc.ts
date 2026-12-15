@@ -45,6 +45,7 @@ const ASSETS_BASE = `${import.meta.env.BASE_URL}assets/aistudio/`;
 
 export const UROLOGY_PDF_URL = `${ASSETS_BASE}POSICIONES_QUIR_GICAS_QUIR_FANO_CENTRAL_HUN_B_UROLOG_A_4d3f2210.pdf`;
 export const UROLOGY_PILE_VIDEO_URL = `${ASSETS_BASE}Pil__d683c7fe.mp4`;
+export const UROLOGY_POSITIONS_VIDEO_URL = `${ASSETS_BASE}share-media-819c97a8044209cf36390be971dd0c9d2a59dddcc21bb0f7e3e1c794fee7717e_71abf08a.mp4`;
 
 export interface VideoTutorialInfo {
   title: string;
@@ -59,6 +60,21 @@ export interface VideoTutorialInfo {
     detailEu: string;
   }[];
 }
+
+export const UROLOGY_POSITIONS_VIDEO_DATA = {
+  title: 'Vídeo Guía Q5–Q6 · Posiciones Quirúrgicas en Urología (Fig. 1 a Fig. 20)',
+  titleEu: 'Q5–Q6 Bideo-Gida · Urologiako Ebakuntza-Posizioak (1.etik 20.era)',
+  duration: '01:33',
+  description:
+    'Recorrido narrado en 9 pasos por todas las posiciones oficiales de Quirófanos 5 y 6 del HUN: decúbito lateral (ombligo en el círculo, giro, Pilé con tripa al borde, topes con huevera, cincha y brazos), litotomía con perneras y medias Tubiton, URS/NLP, Trendelenburg y laparotomía.',
+  descriptionEu:
+    'NUOko 5 eta 6 ebakigeletako posizio ofizial guztien 9 urratseko azalpena: albo-etzanera (zilborra biribilean, Pilé, topak arrautzontziekin eta uhalarekin), litotomia hankapekoekin, URS/NLP eta Trendelenburg.',
+  highlights: [
+    { es: 'Decúbito lateral: ombligo en el círculo, lado a operar arriba, tripa al borde, Pilé, topes con huevera y cincha.', eu: 'Albo-etzanera: zilborra biribilean, Pilé eta topak arrautzontziarekin.' },
+    { es: 'Litotomía, URS y NLP: nalgas al borde, medias Tubiton, pierna afectada bajada (URS) o rodillo renal (NLP).', eu: 'Litotomia, URS eta NLP: ipurmasailak ertzean eta Tubiton galtzerdiak.' },
+    { es: 'Trendelenburg y laparotomía: topes escapulares protegiendo hombro/cuello y brazos en cruz sin forzar.', eu: 'Trendelenburg eta laparotomia: sorbalda eta lepoa babestuta.' }
+  ]
+};
 
 export const UROLOGY_PILE_VIDEO_DATA: VideoTutorialInfo = {
   title: "Video Tutorial: Cómo Realizar el Pilé / Flex en TruSystem 7500",

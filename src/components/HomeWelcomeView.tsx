@@ -110,7 +110,7 @@ export const HomeWelcomeView: React.FC<HomeWelcomeViewProps> = ({
     {
       id: 'videos',
       title: language === 'es' ? 'Videoteca Técnica Oficial' : 'Bideoteka Tekniko Ofiziala',
-      badge: language === 'es' ? '15 Tutoriales' : '15 Tutoretza',
+      badge: language === 'es' ? '16 Tutoriales' : '16 Tutoretza',
       badgeColor: 'bg-red-100 text-red-800 dark:bg-red-950/80 dark:text-red-300 border-red-200 dark:border-red-800',
       description: language === 'es'
         ? 'Videotutoriales TruSystem: carro de tracción (conexión, atasco, desconexión), silla de playa, perneras y mando.'
@@ -216,7 +216,7 @@ export const HomeWelcomeView: React.FC<HomeWelcomeViewProps> = ({
                 className="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-red-600 hover:bg-red-700 transition-all flex items-center gap-2 shadow-sm"
               >
                 <Video className="w-4 h-4" />
-                <span>{language === 'es' ? 'Videoteca (15 vídeos)' : 'Bideoteka (15 bideo)'}</span>
+                <span>{language === 'es' ? 'Videoteca (16 vídeos)' : 'Bideoteka (16 bideo)'}</span>
               </button>
             </div>
           </div>

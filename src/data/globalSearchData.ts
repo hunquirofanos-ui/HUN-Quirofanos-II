@@ -647,6 +647,21 @@ export const GLOBAL_SEARCH_INDEX: GlobalSearchResult[] = [
     badgeColor: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300',
     targetTab: 'q2',
     keywords: ['video q2', 'touss', 'brazo articulado', 'mesa soporte', 'transoral', 'orl']
+  },
+  {
+    id: 'vid-q5-q6-posiciones-urologia',
+    title: 'Vídeo Q5–Q6 Urología: Posiciones Quirúrgicas (Fig. 1 a Fig. 20)',
+    titleEu: 'Q5–Q6 Urologia Bideoa: Ebakuntza-Posizioak (1.etik 20.era)',
+    category: 'videos_docs',
+    categoryLabel: 'Vídeos & Documentación',
+    categoryLabelEu: 'Bideoak & Agiriak',
+    operatingRoom: 'Quirófanos 5 y 6 (Urología)',
+    description: 'Vídeo narrado de 9 pasos: decúbito lateral, ombligo y giro, Pilé con protector, topes con huevera y cincha, brazos, litotomía con perneras, URS, NLP y Trendelenburg.',
+    descriptionEu: '9 urratseko bideo narratua: albo-etzanera, Pilé, topak, litotomia, URS, NLP eta Trendelenburg.',
+    badge: 'Vídeo Q5–Q6 Urología',
+    badgeColor: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300',
+    targetTab: 'q5_q6',
+    keywords: ['video q5', 'video q6', 'urologia', 'posiciones urologia', 'decubito lateral', 'pile', 'litotomia', 'urs', 'nlp', 'trendelenburg', 'laparotomia', 'topes', 'huevera', 'perneras']
   }
 ];
 

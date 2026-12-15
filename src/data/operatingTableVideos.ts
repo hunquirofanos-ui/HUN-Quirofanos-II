@@ -508,5 +508,35 @@ export const OPERATING_TABLE_VIDEOS: TableVideoItem[] = [
     ],
     warningNote: 'Comprobar que el brazo articulado y la mesa soporte quedan firmemente anclados y sin interferencias con el campo estéril ni las tomas de gases.',
     warningNoteEu: 'Egiaztatu beso artikulatua eta euskarri-mahaia ondo finkatuta daudela.'
+  },
+  {
+    id: 'q5-q6-urologia-posiciones-hun',
+    title: 'Q5–Q6 Urología · Posiciones Quirúrgicas (Guía Visual Fig. 1 a Fig. 20)',
+    titleEu: 'Q5–Q6 Urologia · Ebakuntza-Posizioak (1.etik 20.era Gida Bisuala)',
+    category: 'urologia',
+    categoryLabel: 'Urología y Perneras',
+    categoryLabelEu: 'Urologia eta Hanka-euskarriak',
+    videoUrl: `${MEDIA_BASE}share-media-819c97a8044209cf36390be971dd0c9d2a59dddcc21bb0f7e3e1c794fee7717e_71abf08a.mp4`,
+    operatingRooms: 'Quirófanos 5 y 6 (Urología · HUN)',
+    operatingRoomsEu: '5 eta 6 Ebakigelak (Urologia · NUO)',
+    duration: '01:33',
+    badge: 'Posiciones Q5–Q6',
+    badgeEu: 'Q5–Q6 Posizioak',
+    summary: 'Vídeo narrado en 9 apartados que repasa las posiciones quirúrgicas de Quirófanos 5 y 6 de Urología (Fig. 1 a Fig. 20): decúbito lateral, ombligo y giro, Pilé con protector, topes con huevera y cincha, brazos, litotomía con perneras y medias Tubiton, URS/NLP y Trendelenburg/laparotomía.',
+    summaryEu: '5 eta 6 ebakigeletako Urologiako ebakuntza-posizio guztiak 9 ataletan azaltzen dituen bideo narratua (1.etik 20.era): albo-etzanera, Pilé, topak, litotomia, URS/NLP eta Trendelenburg.',
+    keySteps: [
+      '1–2. Decúbito lateral (laparoscopia y abierta): ombligo en el círculo de la mesa y giro con el lado a operar arriba.',
+      '3–5. Pilé y fijación: tripa al borde, protector entre piernas, posición Pilé en el mando SensorLine, topes escapulares y lumbares con huevera, cincha de seguridad y brazos accesibles con velcros.',
+      '6–8. Litotomía, URS y NLP: nalgas al borde y medias de Tubiton; en URS bajar la pierna del lado afectado; en NLP colocar rodillo en el riñón afectado.',
+      '9. Trendelenburg y laparotomía: topes articulados protegiendo hombro/cuello o brazos en cruz sin forzar el hombro.'
+    ],
+    keyStepsEu: [
+      '1–2. Albo-etzanera: zilborra mahaiaren biribilean eta ebakiko den aldea gora begira.',
+      '3–5. Pilé eta finkapena: sabela ertzean, babeslea hanken artean, Pilé agintean, topak arrautzontziarekin, segurtasun-uhala eta besoak belkrorekin.',
+      '6–8. Litotomia, URS eta NLP: ipurmasailak ertzean, Tubiton galtzerdiak, URSean hanka jaitsita eta NLPn arrabola giltzurrunean.',
+      '9. Trendelenburg eta laparotomia: topa artikulatuak edo besoak gurutzean sorbalda behartu gabe.'
+    ],
+    warningNote: 'En Urología Q5–Q6 los accesorios limpios se guardan siempre en el mueble interior del quirófano y el empapador previo es obligatorio.',
+    warningNoteEu: 'Q5–Q6 Urologian osagarriak barruko altzarian gordetzen dira beti eta empapadora derrigorrezkoa da.'
   }
 ];
